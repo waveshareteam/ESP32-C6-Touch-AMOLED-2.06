@@ -10,7 +10,6 @@
 #include <stdbool.h>
 #include "esp_codec_dev.h"
 #include "esp_err.h"
-#include "driver/gpio.h"
 #include "driver/i2s_std.h"
 #include "audio_player.h"
 #include "file_iterator.h"
@@ -25,14 +24,6 @@ extern "C" {
 #define CODEC_DEFAULT_CHANNEL               (2)
 #define CODEC_DEFAULT_VOLUME                (60)
 
-#define BSP_LCD_BACKLIGHT_BRIGHTNESS_MAX    (95)
-#define BSP_LCD_BACKLIGHT_BRIGHTNESS_MIN    (0)
-#define LCD_LEDC_CH                         (CONFIG_BSP_DISPLAY_BRIGHTNESS_LEDC_CH)
-
-/**************************************************************************************************
- * BSP Extra interface
- * Mainly provided some I2S Codec interfaces.
- **************************************************************************************************/
 /**
  * @brief Player set mute.
  *
@@ -42,7 +33,7 @@ extern "C" {
  *    - ESP_OK: Success
  *    - Others: Fail
  */
-esp_err_t bsp_extra_codec_mute_set(bool enable);
+esp_err_t analyzer_audio_codec_mute_set(bool enable);
 
 /**
  * @brief Player set volume.
@@ -54,15 +45,15 @@ esp_err_t bsp_extra_codec_mute_set(bool enable);
  *    - ESP_OK: Success
  *    - Others: Fail
  */
-esp_err_t bsp_extra_codec_volume_set(int volume, int *volume_set);
+esp_err_t analyzer_audio_codec_volume_set(int volume, int *volume_set);
 
-/** 
+/**
  * @brief Player get volume.
- * 
+ *
  * @return
  *   - volume: volume get
  */
-int bsp_extra_codec_volume_get(void);
+int analyzer_audio_codec_volume_get(void);
 
 /**
  * @brief Stop I2S function.
@@ -71,7 +62,7 @@ int bsp_extra_codec_volume_get(void);
  *    - ESP_OK: Success
  *    - Others: Fail
  */
-esp_err_t bsp_extra_codec_dev_stop(void);
+esp_err_t analyzer_audio_codec_dev_stop(void);
 
 /**
  * @brief Resume I2S function.
@@ -80,7 +71,7 @@ esp_err_t bsp_extra_codec_dev_stop(void);
  *    - ESP_OK: Success
  *    - Others: Fail
  */
-esp_err_t bsp_extra_codec_dev_resume(void);
+esp_err_t analyzer_audio_codec_dev_resume(void);
 
 /**
  * @brief Set I2S format to codec.
@@ -93,7 +84,7 @@ esp_err_t bsp_extra_codec_dev_resume(void);
  *    - ESP_OK: Success
  *    - Others: Fail
  */
-esp_err_t bsp_extra_codec_set_fs(uint32_t rate, uint32_t bits_cfg, i2s_slot_mode_t ch);
+esp_err_t analyzer_audio_codec_set_fs(uint32_t rate, uint32_t bits_cfg, i2s_slot_mode_t ch);
 
 /**
  * @brief Read data from recoder.
@@ -107,7 +98,7 @@ esp_err_t bsp_extra_codec_set_fs(uint32_t rate, uint32_t bits_cfg, i2s_slot_mode
  *    - ESP_OK: Success
  *    - Others: Fail
  */
-esp_err_t bsp_extra_i2s_read(void *audio_buffer, size_t len, size_t *bytes_read, uint32_t timeout_ms);
+esp_err_t analyzer_audio_read(void *audio_buffer, size_t len, size_t *bytes_read, uint32_t timeout_ms);
 
 /**
  * @brief Write data to player.
@@ -121,7 +112,7 @@ esp_err_t bsp_extra_i2s_read(void *audio_buffer, size_t len, size_t *bytes_read,
  *    - ESP_OK: Success
  *    - Others: Fail
  */
-esp_err_t bsp_extra_i2s_write(void *audio_buffer, size_t len, size_t *bytes_written, uint32_t timeout_ms);
+esp_err_t analyzer_audio_write(void *audio_buffer, size_t len, size_t *bytes_written, uint32_t timeout_ms);
 
 
 /**
@@ -131,7 +122,7 @@ esp_err_t bsp_extra_i2s_write(void *audio_buffer, size_t len, size_t *bytes_writ
  *      - ESP_OK: Success
  *      - Others: Fail
  */
-esp_err_t bsp_extra_codec_init();
+esp_err_t analyzer_audio_init(void);
 
 /**
  * @brief Initialize audio player task.
@@ -142,7 +133,7 @@ esp_err_t bsp_extra_codec_init();
  *      - ESP_OK: Success
  *      - Others: Fail
  */
-esp_err_t bsp_extra_player_init(void);
+esp_err_t analyzer_audio_player_init(void);
 
 /**
  * @brief Delete audio player task.
@@ -151,7 +142,7 @@ esp_err_t bsp_extra_player_init(void);
  *      - ESP_OK: Success
  *      - Others: Fail
  */
-esp_err_t bsp_extra_player_del(void);
+esp_err_t analyzer_audio_player_del(void);
 
 /**
  * @brief Initialize a file iterator instance
@@ -162,7 +153,7 @@ esp_err_t bsp_extra_player_del(void);
  *     - ESP_OK: Successfully initialized the file iterator instance.
  *     - ESP_FAIL: Failed to initialize the file iterator instance due to invalid parameters or memory allocation failure.
  */
-esp_err_t bsp_extra_file_instance_init(const char *path, file_iterator_instance_t **ret_instance);
+esp_err_t analyzer_audio_file_instance_init(const char *path, file_iterator_instance_t **ret_instance);
 
 /**
  * @brief Play the audio file at the specified index in the file iterator
@@ -173,7 +164,7 @@ esp_err_t bsp_extra_file_instance_init(const char *path, file_iterator_instance_
  *     - ESP_OK: Successfully started playing the audio file.
  *     - ESP_FAIL: Failed to play the audio file due to invalid parameters or file access issues.
  */
-esp_err_t bsp_extra_player_play_index(file_iterator_instance_t *instance, int index);
+esp_err_t analyzer_audio_player_play_index(file_iterator_instance_t *instance, int index);
 
 /**
  * @brief Play the audio file specified by the file path
@@ -183,7 +174,7 @@ esp_err_t bsp_extra_player_play_index(file_iterator_instance_t *instance, int in
  *     - ESP_OK: Successfully started playing the audio file.
  *     - ESP_FAIL: Failed to play the audio file due to file access issues.
  */
-esp_err_t bsp_extra_player_play_file(const char *file_path);
+esp_err_t analyzer_audio_player_play_file(const char *file_path);
 
 /**
  * @brief Register a callback function for the audio player
@@ -191,7 +182,7 @@ esp_err_t bsp_extra_player_play_file(const char *file_path);
  * @param cb The callback function to be registered.
  * @param user_data User data to be passed to the callback function.
  */
-void bsp_extra_player_register_callback(audio_player_cb_t cb, void *user_data);
+void analyzer_audio_player_register_callback(audio_player_cb_t cb, void *user_data);
 
 /**
  * @brief Check if the specified audio file is currently playing
@@ -201,7 +192,7 @@ void bsp_extra_player_register_callback(audio_player_cb_t cb, void *user_data);
  *     - true: The specified audio file is currently playing.
  *     - false: The specified audio file is not currently playing.
  */
-bool bsp_extra_player_is_playing_by_path(const char *file_path);
+bool analyzer_audio_player_is_playing_by_path(const char *file_path);
 
 /**
  * @brief Check if the audio file at the specified index is currently playing
@@ -212,7 +203,7 @@ bool bsp_extra_player_is_playing_by_path(const char *file_path);
  *     - true: The audio file at the specified index is currently playing.
  *     - false: The audio file at the specified index is not currently playing.
  */
-bool bsp_extra_player_is_playing_by_index(file_iterator_instance_t *instance, int index);
+bool analyzer_audio_player_is_playing_by_index(file_iterator_instance_t *instance, int index);
 
 #ifdef __cplusplus
 }

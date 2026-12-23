@@ -2,8 +2,9 @@ set(LV_DEMO_DIR ../managed_components/lvgl__lvgl/demos)
 file(GLOB_RECURSE LV_DEMOS_SOURCES ${LV_DEMO_DIR}/*.c)
 
 idf_component_register(
-    SRCS main.c ${LV_DEMOS_SOURCES}
-    INCLUDE_DIRS . ${LV_DEMO_DIR})
+    PRIV_REQUIRES c6_bus analyzer_audio
+    SRCS main.c "../../common/c6_display.c" ${LV_DEMOS_SOURCES}
+    INCLUDE_DIRS . "../../common" ${LV_DEMO_DIR})
 
 target_compile_options(${COMPONENT_LIB} PRIVATE -Wno-error=cpp)
 

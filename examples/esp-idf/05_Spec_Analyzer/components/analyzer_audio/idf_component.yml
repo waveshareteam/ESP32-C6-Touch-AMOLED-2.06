@@ -1,0 +1,10 @@
+dependencies:
+  espressif/esp_codec_dev:
+    version: "1.5.11"
+    require: public
+  chmorgan/esp-audio-player:
+    version: "^1.1.0"
+    require: public
+  chmorgan/esp-file-iterator:
+    version: "^1.0.0"
+    require: public

@@ -134,13 +134,16 @@ class RuntimeRegressionTests(unittest.TestCase):
         artifacts = [line.split("artifact=", 1)[1] for line in queue.splitlines() if "artifact=" in line]
         self.assertEqual(artifacts, expected)
 
-
-    def test_spec_analyzer_pins_c6_to_i2s0_at_configure_and_compile_time(self) -> None:
-        defaults = (REPO_ROOT / "examples/esp-idf/05_Spec_Analyzer/sdkconfig.defaults").read_text(encoding="utf-8")
-        source = (REPO_ROOT / "examples/esp-idf/05_Spec_Analyzer/components/bsp_extra/src/bsp_board_extra.c").read_text(encoding="utf-8")
-        self.assertIn("CONFIG_BSP_I2S_NUM=0", defaults)
-        self.assertIn('#include "sdkconfig.h"', source)
-        self.assertIn("CONFIG_BSP_I2S_NUM != 0", source)
+    def test_analyzer_uses_i2s0_for_both_codec_channels(self) -> None:
+        audio = REPO_ROOT / "examples/esp-idf/05_Spec_Analyzer/components/analyzer_audio"
+        source = (audio / "src/analyzer_audio.c").read_text(encoding="utf-8")
+        self.assertIn("I2S_CHANNEL_DEFAULT_CONFIG(I2S_NUM_0, I2S_ROLE_MASTER)", source)
+        self.assertIn(".port = I2S_NUM_0, .rx_handle = rx, .tx_handle = tx", source)
+        self.assertIn("c6_get_i2c(&bus)", source)
+        self.assertIn("ES8311_CODEC_DEFAULT_ADDR", source)
+        self.assertIn("ES7210_CODEC_DEFAULT_ADDR", source)
+        self.assertIn(".din = GPIO_NUM_21", source)
+        self.assertIn(".dout = GPIO_NUM_23", source)
 
     def test_arduino_runtime_examples_use_small_safe_partial_rendering(self) -> None:
         examples = [
