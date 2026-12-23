@@ -12,9 +12,11 @@ ESP32-C6-Touch-AMOLED-2.06 board and a USB data cable.
 
 ## How to Run
 
-Activate the ESP-IDF version listed in the [repository README](../../../README.md) and run this command in the example directory.
+Keep [common](../common/) beside this project. Activate the [listed ESP-IDF release](../../../README.md) and run these commands in the example directory.
 
 ```sh
+python -m pip install esp-bmgr-assist==0.8.4
+idf.py bmgr -b esp32_c6_touch_amoled_2_06
 idf.py set-target esp32c6 build flash monitor
 ```
 

@@ -1,11 +1,8 @@
-# Hardware pin audit
+# Hardware connections
 
-[简体中文](hardware_ZH.md)
+[English](hardware.md) | [简体中文](hardware_ZH.md)
 
-The board-facing definitions were cross-checked against the repository schematic
-and the published Waveshare ESP-IDF board component. The source of truth for this
-repository remains the board revision represented by
-[`ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf`](../hardware/schematic/ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf).
+The tables below describe the example settings and the signals in the [V1.0 schematic](../hardware/schematic/ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf). The ESP-IDF examples select [esp32_c6_touch_amoled_2_06](https://github.com/waveshareteam/waveshare_boards/tree/v0.3.9/boards/esp32_c6_touch_amoled_2_06). Its profile version 1.0.0 identifies the software definition. Use the detected controller to identify the touch path.
 
 ## Display and touch
 
@@ -23,8 +20,11 @@ repository remains the board revision represented by
 | Touch reset | 10 |
 | Touch interrupt | 15 |
 
-The panel resolution is 410 × 502 pixels. The Arduino definitions in
-`examples/arduino/libraries/board_config/pin_config.h` match this table.
+Both frameworks drive a 410 × 502 CO5300 over SPI2 in quad mode with a 22-column offset. ESP-IDF uses the board pack's SH8601 driver and a 40 MHz clock. Arduino_GFX uses its CO5300 driver and defaults to 80 MHz.
+
+ESP-IDF drives GPIO 10 low for 20 ms and high for 120 ms before probing CST820B at `0x15` and then FT6146 at `0x38`. These are the 7-bit equivalents of `0x2A` and `0x70` in the board definition. The touch bus runs at 400 kHz. Reset and interrupt are active low, with no axis swap or mirroring.
+
+The Arduino touch sketches use FT3x68 at `0x38` and leave GPIO 10 undriven by the touch driver. They do not probe `0x15`. On boards with a CST820B, use the ESP-IDF display examples for touch input. The Arduino power dashboard waits for the FT controller during startup.
 
 ## Shared I²C and motion sensor
 
@@ -36,8 +36,7 @@ The panel resolution is 410 × 502 pixels. The Arduino definitions in
 | QMI8658 interrupt 2 | 17 |
 
 The touch controller, AXP2101 PMU, QMI8658 IMU, and RTC share the board I²C bus.
-The AXP2101 example configures GPIO 7/8 and treats the PMU interrupt as not
-connected (`-1`), matching its current application behavior.
+The serial AXP2101 example polls `0x34` at 100 kHz without a PMU interrupt. The motion examples poll `0x6B` and leave the two interrupt lines unused.
 
 ## Audio
 
@@ -53,15 +52,4 @@ connected (`-1`), matching its current application behavior.
 These directions are important: the codec's `ASDOUT` signal is data into the MCU,
 while `DSDIN` is playback data from the MCU.
 
-## Configuration cleanup
-
-ESP32-C6 has no external octal PSRAM on this board and its supported CPU frequency
-does not use the stale ESP32-S3 240 MHz setting. The application defaults therefore
-set `CONFIG_IDF_TARGET="esp32c6"` and omit inherited S3/PSRAM/240 MHz options.
-
-## Validation boundary
-
-The pin audit establishes consistency among schematic, BSP, and source definitions.
-CI verifies compilation only. Validate display output, touch, IMU orientation,
-microphones, speaker, PMU behavior, and charging on the physical board before a
-production release.
+The spectrum analyzer shares I²C with the touch controller and uses I²S0 for both the ES7210 input and ES8311 output. GPIO 6 enables the amplifier at a high level. The analyzer reads 16-bit stereo samples at 16 kHz.

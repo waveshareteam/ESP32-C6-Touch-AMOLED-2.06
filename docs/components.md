@@ -4,13 +4,12 @@
 
 ## ESP-IDF
 
-The display examples use the [Waveshare board support package](https://components.espressif.com/components/waveshare/esp32_c6_touch_amoled_2_06). Each example declares its dependencies in `idf_component.yml`. The [power monitor](../examples/esp-idf/01_AXP2101/) uses the managed XPowersLib component directly.
+All five examples select [esp32_c6_touch_amoled_2_06](https://github.com/waveshareteam/waveshare_boards/tree/v0.3.9/boards/esp32_c6_touch_amoled_2_06) from `waveshare/waveshare_boards` 0.3.9. The [common bus component](../examples/esp-idf/common/c6_bus/) pins ESP Board Manager 0.7.6 and keeps the original I²C electrical settings. The [power monitor](../examples/esp-idf/01_AXP2101/) starts only `i2c_master` and uses XPowersLib.
 
-Two applications also include local components.
+The [display integration](../examples/esp-idf/common/c6_display.c) connects `display_lcd` and `lcd_touch` to LVGL 9.5.0 through `esp_lvgl_port` 2.9.3. It uses one 100-row RGB565 buffer, byte swapping and even-aligned updates. The [launcher](../examples/esp-idf/03_esp-brookesia/) includes its own Brookesia framework and SquareLine app. Keep the UI images and fonts with the project.
 
-- The [Brookesia project](../examples/esp-idf/03_esp-brookesia/) keeps a framework snapshot together with the SquareLine app, its fonts and images. Keep these files together when copying the example.
-- The [spectrum analyzer](../examples/esp-idf/05_Spec_Analyzer/) uses [bsp_extra](../examples/esp-idf/05_Spec_Analyzer/components/bsp_extra/) to connect the board audio interface to the application. The board package defines `BSP_I2S_NUM`. This example requires I²S0.
+The board profile covers the display, touch and their buses. The [motion example](../examples/esp-idf/04_qmi8658/) uses the QMI8658 driver on the shared bus. The [audio component](../examples/esp-idf/05_Spec_Analyzer/components/analyzer_audio/) connects the ES8311 and ES7210 to that bus and configures I²S0 directly for the analyzer.
 
 ## Arduino
 
-Use the [bundled libraries](../examples/arduino/libraries/) as a set. The [pin definitions](../examples/arduino/libraries/board_config/pin_config.h) select the CO5300 display bus and shared I²C pins. The [LVGL configuration](../examples/arduino/libraries/lv_conf.h) belongs next to the library directory.
+The [native board header](../examples/arduino/libraries/board_config/pin_config.h) maps the shared pins, display size, column offset and FT address. The [bundled drivers](../examples/arduino/libraries/) handle initialization. See [hardware connections](hardware.md) for framework-specific clocks and touch support.

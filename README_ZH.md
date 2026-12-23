@@ -29,12 +29,12 @@
 | 无线连接 | 2.4 GHz Wi-Fi 6、Bluetooth 5、Zigbee 3.0 和 Thread |
 | 存储 | 16 MB Flash，无 PSRAM |
 | 显示 | 2.06 英寸 410 × 502 QSPI AMOLED，CO5300 控制器 |
-| 触摸 | FT3168 电容触摸控制器，I²C 接口 |
+| 触摸 | I²C 电容触摸，各框架的驱动支持见[硬件说明](docs/hardware_ZH.md) |
 | 电源管理 | AXP2101，支持电池充电 |
 | 运动传感器 | QMI8658 六轴 IMU |
 | 实时时钟 | PCF85063 |
 | 音频 | 板载音频编解码器、麦克风输入和扬声器输出 |
-| 板级支持 | [`waveshare/esp32_c6_touch_amoled_2_06`](https://components.espressif.com/components/waveshare/esp32_c6_touch_amoled_2_06) |
+| 板级支持 | ESP Board Manager · [`esp32_c6_touch_amoled_2_06`](https://github.com/waveshareteam/waveshare_boards/tree/v0.3.9/boards/esp32_c6_touch_amoled_2_06) |
 
 ## 📦 快速开始
 
@@ -48,6 +48,8 @@
 ## 🧪 示例
 
 ### ESP-IDF
+
+请先按[选板说明](examples/esp-idf/README_ZH.md)配置 ESP Board Manager。四个图形示例使用 LVGL 9.5.0。
 
 | 示例 | 主要功能 |
 | --- | --- |

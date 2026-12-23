@@ -2,8 +2,15 @@
 
 [English](README.md) | [简体中文](README_ZH.md)
 
-Choose an example from the [project list](../../README.md) and activate the ESP-IDF release listed there. Run the commands in that example’s directory. The first build downloads the components declared in its manifests.
+Activate ESP-IDF v6.1.1, keep the [common sources](common/) beside the five projects and open a terminal in the chosen example directory. The first build needs network access for the component registry.
 
-The [Brookesia demo](03_esp-brookesia/) includes its own framework snapshot and SquareLine interface. The [spectrum analyzer](05_Spec_Analyzer/) uses a local audio extension with the Waveshare board support package. Keep those directories with their projects.
+```sh
+python -m pip install esp-bmgr-assist==0.8.4
+idf.py bmgr -b esp32_c6_touch_amoled_2_06
+idf.py set-target esp32c6 build
+idf.py flash monitor
+```
 
-The four graphical examples pin LVGL 9.5.0. The serial AXP2101 example has no LVGL dependency.
+Board selection generates local files in `components/gen_bmgr_codes/`. After the initial setup, use `idf.py build` for normal rebuilds. Run board selection again after removing generated files or changing the board package.
+
+The four graphical examples use LVGL 9.5.0. The [power monitor](01_AXP2101/) starts only the I²C peripheral and does not use LVGL. See [component details](../../docs/components.md) for the display, motion and audio paths.

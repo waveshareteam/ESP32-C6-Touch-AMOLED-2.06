@@ -1,11 +1,8 @@
-# 硬件引脚审计
+# 硬件连接
 
-[English](hardware.md)
+[English](hardware.md) | [简体中文](hardware_ZH.md)
 
-面向开发板的定义已经与仓库原理图和已发布的 Waveshare ESP-IDF 开发板组件
-交叉核对。本仓库的硬件事实来源仍是
-[`ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf`](../hardware/schematic/ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf)
-所代表的开发板版本。
+下表列出示例配置及 [V1.0 原理图](../hardware/schematic/ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf)中的信号。ESP-IDF 选用 [esp32_c6_touch_amoled_2_06](https://github.com/waveshareteam/waveshare_boards/tree/v0.3.9/boards/esp32_c6_touch_amoled_2_06)，其中 1.0.0 是板卡定义的软件版本。触摸驱动路径以实际应答的控制器为准。
 
 ## 显示与触摸
 
@@ -23,8 +20,11 @@
 | 触摸复位 | 10 |
 | 触摸中断 | 15 |
 
-屏幕分辨率为 410 × 502。Arduino 定义
-`examples/arduino/libraries/board_config/pin_config.h` 与此表一致。
+两种框架均通过 SPI2 的四线模式驱动 410 × 502 的 CO5300，列偏移为 22。ESP-IDF 使用板卡包中的 SH8601 驱动，时钟为 40 MHz。Arduino_GFX 使用 CO5300 驱动，默认时钟为 80 MHz。
+
+ESP-IDF 将 GPIO 10 拉低 20 ms，再拉高并等待 120 ms，先探测 CST820B 的 `0x15`，再探测 FT6146 的 `0x38`。这两个 7 位地址分别对应板卡定义中的 `0x2A` 和 `0x70`。触摸总线速率为 400 kHz，复位和中断均为低电平有效，坐标不交换、不镜像。
+
+Arduino 触摸草图使用地址为 `0x38` 的 FT3x68 驱动，不通过该驱动操作 GPIO 10，也不探测 `0x15`。使用 CST820B 的开发板可通过 ESP-IDF 显示示例体验触摸。Arduino 电源状态草图会在启动时等待 FT 控制器。
 
 ## 共享 I²C 与运动传感器
 
@@ -36,8 +36,7 @@
 | QMI8658 中断 2 | 17 |
 
 触摸控制器、AXP2101 PMU、QMI8658 IMU 和 RTC 共享开发板 I²C 总线。
-AXP2101 示例配置 GPIO 7/8，并把 PMU 中断视为未连接（`-1`），与当前应用
-行为一致。
+串口版 AXP2101 示例以 100 kHz 访问 `0x34`，采用轮询，不使用 PMU 中断。运动示例轮询 `0x6B`，不使用两根中断线。
 
 ## 音频
 
@@ -53,13 +52,4 @@ AXP2101 示例配置 GPIO 7/8，并把 PMU 中断视为未连接（`-1`），与
 这些方向很重要：编解码器 `ASDOUT` 是进入 MCU 的数据，`DSDIN` 是 MCU
 发出的播放数据。
 
-## 配置清理
-
-本开发板上的 ESP32-C6 没有外部 Octal PSRAM，其支持的 CPU 频率也不使用
-遗留的 ESP32-S3 240 MHz 设置。因此应用默认配置设置
-`CONFIG_IDF_TARGET="esp32c6"`，并省略继承而来的 S3、PSRAM 和 240 MHz 选项。
-
-## 验证边界
-
-本引脚审计证明原理图、BSP 与源码定义一致。CI 只验证编译。生产发布前仍需在
-实体板上验证显示、触摸、IMU 方向、麦克风、扬声器、PMU 和充电行为。
+频谱分析仪与触摸控制器共用 I²C，通过 I²S0 接收 ES7210 输入并向 ES8311 输出。GPIO 6 高电平使能功放。分析仪读取 16 kHz、16 位双声道采样数据。
