@@ -1,149 +1,93 @@
 <div align="center">
   <h1>ESP32-C6-Touch-AMOLED-2.06</h1>
   <p><strong>搭载 2.06 英寸 410 × 502 QSPI AMOLED 触摸屏的 ESP32-C6 开发板</strong></p>
-  <p><a href="README.md">English</a></p>
-  <p><img src="docs/images/esp32-c6-touch-amoled-2.06.jpg" alt="ESP32-C6-Touch-AMOLED-2.06 开发板" width="420"></p>
+  <p><a href="README.md">English</a> | <strong>简体中文</strong></p>
   <p>
-    <a href="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/esp-idf-examples.yml"><img alt="ESP-IDF Examples" src="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/esp-idf-examples.yml/badge.svg"></a>
-    <a href="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/arduino-examples.yml"><img alt="Arduino Examples" src="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/arduino-examples.yml/badge.svg"></a>
-    <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/waveshareteam/ESP32-C6-Touch-AMOLED-2.06"></a>
+    <a href="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/build.yml"><img alt="构建" src="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/build.yml/badge.svg"></a>
+    <a href="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/waveshareteam/ESP32-C6-Touch-AMOLED-2.06"></a>
+    <a href="LICENSE"><img alt="许可证" src="https://img.shields.io/github/license/waveshareteam/ESP32-C6-Touch-AMOLED-2.06"></a>
   </p>
   <p>
-    <a href="https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm">🌐 产品页面</a> ·
-    <a href="https://docs.waveshare.com/ESP32-C6-Touch-AMOLED-2.06">📚 产品文档</a> ·
-    <a href="examples/esp-idf/README_ZH.md">🧩 ESP-IDF 示例</a> ·
-    <a href="examples/arduino/README_ZH.md">🔧 Arduino 示例</a> ·
-    <a href="docs/firmware_ZH.md">📦 固件制品</a>
+    <a href="https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm">🛒 产品</a> &middot;
+    <a href="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/releases/latest">📦 固件</a> &middot;
+    <a href="examples/esp-idf/">🧩 ESP-IDF</a> &middot;
+    <a href="examples/arduino/examples/">🔧 Arduino</a> &middot;
+    <a href="https://docs.waveshare.net/ESP32-C6-Touch-AMOLED-2.06/">📖 文档</a>
   </p>
+  <p><img src="docs/images/esp32-c6-touch-amoled-2.06.jpg" alt="ESP32-C6-Touch-AMOLED-2.06 开发板" width="500"></p>
 </div>
 
 ---
 
-## ✨ 概览
+## ✨ 概述
 
-本仓库为 Waveshare ESP32-C6-Touch-AMOLED-2.06 提供示例软件、由源码构建的
-固件包、工厂恢复固件和硬件参考资料。
-
-本开发板在紧凑的手表式平台中集成 ESP32-C6、高分辨率 AMOLED 显示屏、
-电容触摸、运动传感器、实时时钟、电源管理和音频接口。
-
-## 🖥️ 硬件概览
+这款手表形态的开发板集成了触摸屏、运动传感器、实时时钟和电池管理芯片。可以先用文字示例检查显示，再体验时钟、运动曲线或实时音频频谱。
 
 | 功能 | 器件 / 接口 |
 | --- | --- |
 | MCU | ESP32-C6，最高 160 MHz 的 32 位 RISC-V 处理器 |
 | 无线连接 | 2.4 GHz Wi-Fi 6、Bluetooth 5、Zigbee 3.0 和 Thread |
-| 存储 | 16 MB 外置 Flash |
+| 存储 | 16 MB Flash，无 PSRAM |
 | 显示 | 2.06 英寸 410 × 502 QSPI AMOLED，CO5300 控制器 |
 | 触摸 | FT3168 电容触摸控制器，I²C 接口 |
 | 电源管理 | AXP2101，支持电池充电 |
 | 运动传感器 | QMI8658 六轴 IMU |
 | 实时时钟 | PCF85063 |
 | 音频 | 板载音频编解码器、麦克风输入和扬声器输出 |
-| 板级支持 | 托管组件：[`waveshare/esp32_c6_touch_amoled_2_06`](https://components.espressif.com/components/waveshare/esp32_c6_touch_amoled_2_06) |
-| 硬件文件 | [原理图](hardware/schematic/ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf)和[已核验引脚表](docs/hardware_ZH.md) |
+| 板级支持 | [`waveshare/esp32_c6_touch_amoled_2_06`](https://components.espressif.com/components/waveshare/esp32_c6_touch_amoled_2_06) |
 
-## 📦 固件制品
+## 📦 快速开始
 
-每次源码构建成功后，GitHub Actions 都会生成可直接下载的 ZIP。进入对应的
-ESP-IDF 或 Arduino 工作流运行，在 **Artifacts** 区域下载与示例及框架版本
-匹配的压缩包。
+1. 在[最新发布](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/releases/latest)中选择示例，下载对应的 `*-combined.zip`。如果该版本直接提供合并镜像，请下载 `*-combined.bin`。
+2. 备份板上数据，用 USB 连接开发板，运行 `python -m pip install esptool` 安装烧录工具。
+3. 如果下载的是 ZIP，解压后在 Windows 运行 `flash_combined.bat PORT`，在 Linux 或 macOS 运行 `sh flash_combined.sh PORT`。如果是独立 BIN，运行 `python -m esptool --chip esp32c6 --port PORT write-flash 0x0 FILE.bin`。请将 `PORT` 和 `FILE.bin` 换成实际串口和文件名。
+4. 如果开发板没有自动重启，请手动复位，并对照示例说明检查运行结果。
 
-每个压缩包都包含应用程序及配套二进制、准确的烧录偏移、SHA-256 校验值、
-元数据清单和烧录辅助脚本。解压压缩包并通过
-`python -m pip install esptool` 安装 esptool 后，运行生成的辅助脚本之一：
-
-```sh
-./flash.sh --port PORT
-```
-
-```bat
-flash.bat --port PORT
-```
-
-> [!NOTE]
-> 辅助脚本保留框架生成的偏移。不要使用其他示例或工厂镜像的偏移替换它们。
-
-[firmware](firmware/) 下提交的镜像是独立的工厂恢复制品，不由 CI 重建。
-详情见[固件制品与烧录](docs/firmware_ZH.md)。
+恢复出厂演示时，请在 [firmware](firmware/) 目录下载文件名带 `FactoryOnly` 的文件。
 
 ## 🧪 示例
 
 ### ESP-IDF
 
-| 示例 | 重点 |
+| 示例 | 主要功能 |
 | --- | --- |
-| [01_AXP2101](examples/esp-idf/01_AXP2101/) | 电源管理与电池遥测 |
-| [02_lvgl_demo_v9](examples/esp-idf/02_lvgl_demo_v9/) | 显示、触摸与 LVGL 9 演示 |
-| [03_esp-brookesia](examples/esp-idf/03_esp-brookesia/) | ESP-Brookesia 手表式用户界面 |
-| [04_qmi8658](examples/esp-idf/04_qmi8658/) | QMI8658 运动数据与 LVGL 用户界面 |
-| [05_Spec_Analyzer](examples/esp-idf/05_Spec_Analyzer/) | 音频采集、DSP 与频谱可视化 |
+| [01_AXP2101](examples/esp-idf/01_AXP2101/README_ZH.md) | 在串口查看各路供电电压、电池电压和充电状态 |
+| [02_lvgl_demo_v9](examples/esp-idf/02_lvgl_demo_v9/README_ZH.md) | 体验 LVGL 9 音乐播放器界面 |
+| [03_esp-brookesia](examples/esp-idf/03_esp-brookesia/README_ZH.md) | 从 ESP-Brookesia 启动器打开 SquareLine 应用 |
+| [04_qmi8658](examples/esp-idf/04_qmi8658/README_ZH.md) | 显示三轴加速度读数 |
+| [05_Spec_Analyzer](examples/esp-idf/05_Spec_Analyzer/README_ZH.md) | 用 64 根频谱柱显示麦克风采集的声音 |
 
 ### Arduino
 
-| 示例 | 重点 |
+| 示例 | 主要功能 |
 | --- | --- |
-| [01_HelloWorld](examples/arduino/examples/01_HelloWorld/) | 显示屏启动 |
-| [02_GFX_AsciiTable](examples/arduino/examples/02_GFX_AsciiTable/) | GFX 文本与字符渲染 |
-| [03_LVGL_PCF85063_simpleTime](examples/arduino/examples/03_LVGL_PCF85063_simpleTime/) | 使用 LVGL 显示 RTC 时间 |
-| [04_LVGL_QMI8658_ui](examples/arduino/examples/04_LVGL_QMI8658_ui/) | 使用 LVGL 显示 IMU 数据 |
-| [05_LVGL_AXP2101_ADC_Data](examples/arduino/examples/05_LVGL_AXP2101_ADC_Data/) | 使用 LVGL 显示电源遥测 |
-| [06_LVGL_Arduino_v9](examples/arduino/examples/06_LVGL_Arduino_v9/) | LVGL 9 功能演示 |
+| [01_HelloWorld](examples/arduino/examples/01_HelloWorld/README_ZH.md) | 在随机位置绘制不同大小的文字 |
+| [02_GFX_AsciiTable](examples/arduino/examples/02_GFX_AsciiTable/README_ZH.md) | 用 Arduino_GFX 绘制字符表 |
+| [03_LVGL_PCF85063_simpleTime](examples/arduino/examples/03_LVGL_PCF85063_simpleTime/README_ZH.md) | 读取并显示板载实时时钟的日期和时间 |
+| [04_LVGL_QMI8658_ui](examples/arduino/examples/04_LVGL_QMI8658_ui/README_ZH.md) | 绘制三轴加速度曲线并通过 USB 输出数据 |
+| [05_LVGL_AXP2101_ADC_Data](examples/arduino/examples/05_LVGL_AXP2101_ADC_Data/README_ZH.md) | 在屏幕上查看电源和充电状态 |
+| [06_LVGL_Arduino_v9](examples/arduino/examples/06_LVGL_Arduino_v9/README_ZH.md) | 使用 LVGL 9 显示开机时长 |
 
-随仓库提供的 Arduino 库位于
-[`examples/arduino/libraries`](examples/arduino/libraries/)。这些库自带的上游
-示例不会进入产品 CI 矩阵。
+草图使用的库位于 [examples/arduino/libraries](examples/arduino/libraries/)。
 
-## 🛠️ 支持的工具链
+## 🛠️ 开发环境
 
-| 开发框架 | 版本 | 固件构建数 |
+| 开发框架 | 版本 | 示例数 |
 | --- | --- | ---: |
 | ESP-IDF | `v6.1.1` | 5 |
 | Arduino-ESP32 | `3.3.11` | 6 |
 
-独立的 [ESP-IDF](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/esp-idf-examples.yml)
-与 [Arduino](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/arduino-examples.yml)
-工作流各自运行一个始终可见的发现任务，并按需运行最多 11 个固件构建任务。
-纯文档变更会跳过固件矩阵，但仍保留轻量策略和路由检查。每次成功构建都会
-打包为可烧录制品。矩阵和手动触发方式见[持续集成](docs/ci_ZH.md)。
+## 📚 资料
 
-工具链版本和开发板选项的机器可读来源是
-[`config/toolchains.json`](config/toolchains.json)。
+- [V1.0 原理图](hardware/schematic/ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf)和[引脚表](docs/hardware_ZH.md)
+- [板级组件与应用组件](docs/components_ZH.md)
+- [产品页](https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm)
+- [中文 Wiki](https://docs.waveshare.net/ESP32-C6-Touch-AMOLED-2.06/)
 
-## 🗂️ 仓库结构
+## 🤝 支持
 
-| 路径 | 用途 |
-| --- | --- |
-| [`examples/esp-idf/`](examples/esp-idf/) | 一方 ESP-IDF 应用 |
-| [`examples/arduino/`](examples/arduino/) | 一方 Arduino 草图和随仓库提供的库 |
-| [`firmware/`](firmware/) | 工厂烧录与恢复镜像 |
-| [`releases/`](releases/) | 固件打包工具 |
-| [`hardware/schematic/`](hardware/schematic/) | 公开原理图文件 |
-| [`config/`](config/) | CI 工具链版本和开发板选项 |
-| [`docs/`](docs/) | CI、组件、硬件和固件说明 |
-
-规范示例路径与框架版本无关。支持的 CI 基线变化时，应更新
-`config/toolchains.json`，而不是创建带版本后缀的示例根目录。
-
-## 📚 文档
-
-- [产品文档](https://docs.waveshare.com/ESP32-C6-Touch-AMOLED-2.06)
-- [硬件引脚审计](docs/hardware_ZH.md)
-- [持续集成](docs/ci_ZH.md)
-- [托管组件](docs/components_ZH.md)
-- [固件制品与烧录](docs/firmware_ZH.md)
-- [发布打包工具](releases/README_ZH.md)
-
-## 🤝 支持与贡献
-
-欢迎提交贡献和可复现的问题报告。请提供示例路径、框架版本、复现步骤、
-预期行为、实际行为以及相关串口日志。
-
-- [贡献指南](CONTRIBUTING_ZH.md)
-- [支持](SUPPORT_ZH.md)
-- [安全策略](SECURITY_ZH.md)
-- [提交 Issue](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/issues/new/choose)
+遇到硬件、安装或示例问题，请联系[微雪技术支持](https://docs.waveshare.net/ESP32-C6-Touch-AMOLED-2.06/Technical-Support/)。反馈示例问题时，请提供硬件版本、示例名、框架版本和相关日志。
 
 ## 📄 许可证
 
-本仓库采用 Apache License 2.0，详见 [LICENSE](LICENSE)。
+本仓库采用 [Apache License 2.0](LICENSE)。
