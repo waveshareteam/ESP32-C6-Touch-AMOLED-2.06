@@ -19,7 +19,7 @@ using namespace std;
 using namespace esp_brookesia::gui;
 using namespace esp_brookesia::systems;
 
-LV_IMG_DECLARE(esp_brookesia_app_icon_launcher_squareline_112_112);
+LV_IMAGE_DECLARE(esp_brookesia_app_icon_launcher_squareline_112_112);
 
 namespace esp_brookesia::apps {
 

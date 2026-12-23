@@ -183,7 +183,7 @@ void lv_example_canvas_fft(void)
     LV_DRAW_BUF_DEFINE_STATIC(draw_buf, CANVAS_WIDTH, CANVAS_HEIGHT, LV_COLOR_FORMAT_RGB565);
     LV_DRAW_BUF_INIT_STATIC(draw_buf);
 
-    lv_obj_t *canvas = lv_canvas_create(lv_scr_act());
+    lv_obj_t *canvas = lv_canvas_create(lv_screen_active());
     lv_obj_set_size(canvas, CANVAS_WIDTH, CANVAS_HEIGHT);
     lv_obj_align(canvas, LV_ALIGN_CENTER, 0, 0);
     lv_canvas_set_draw_buf(canvas, &draw_buf);

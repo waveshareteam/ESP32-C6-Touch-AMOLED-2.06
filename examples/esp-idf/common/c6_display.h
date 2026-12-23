@@ -1,6 +1,11 @@
 #pragma once
 
+#include "lvgl.h"
 #include "esp_lvgl_port.h"
+
+#if LVGL_VERSION_MAJOR != 9
+#error "The C6 display examples require LVGL 9"
+#endif
 
 #ifdef __cplusplus
 extern "C" {

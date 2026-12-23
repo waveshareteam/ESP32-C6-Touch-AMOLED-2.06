@@ -134,6 +134,20 @@ class RuntimeRegressionTests(unittest.TestCase):
         artifacts = [line.split("artifact=", 1)[1] for line in queue.splitlines() if "artifact=" in line]
         self.assertEqual(artifacts, expected)
 
+    def test_idf_displays_pin_lvgl_9_and_the_power_monitor_is_headless(self) -> None:
+        import yaml
+
+        root = REPO_ROOT / "examples/esp-idf"
+        for main in root.glob("*/main"):
+            with self.subTest(project=main.parent.name):
+                deps = yaml.safe_load((main / "idf_component.yml").read_text(encoding="utf-8"))["dependencies"]
+                if main.parent.name == "01_AXP2101":
+                    self.assertNotIn("lvgl/lvgl", deps)
+                    self.assertNotIn("espressif/esp_lvgl_port", deps)
+                elif "c6_display.c" in (main / "CMakeLists.txt").read_text(encoding="utf-8"):
+                    self.assertIn("espressif/esp_lvgl_port", deps)
+                    self.assertRegex(deps["lvgl/lvgl"]["version"], r"^9[.]\d+[.]\d+$")
+
     def test_analyzer_uses_i2s0_for_both_codec_channels(self) -> None:
         audio = REPO_ROOT / "examples/esp-idf/05_Spec_Analyzer/components/analyzer_audio"
         source = (audio / "src/analyzer_audio.c").read_text(encoding="utf-8")

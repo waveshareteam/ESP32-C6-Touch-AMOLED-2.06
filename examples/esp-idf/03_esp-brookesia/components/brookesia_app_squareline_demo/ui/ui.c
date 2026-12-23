@@ -11,11 +11,6 @@
 // esp-brookesia: changed
 #include "ui.h"
 
-// esp-brookesia: changed
-#if !defined(ESP_BROOKESIA_SQ1_4_1_LV8_3_11)
-#define _ui_screen_change(target, fademode, spd, delay, target_init) lv_scr_load_anim(*target, fademode, spd, delay, false)
-#endif
-
 ///////////////////// VARIABLES ////////////////////
 void upanim_Animation(lv_obj_t *TargetObject, int delay);
 void hour_Animation(lv_obj_t *TargetObject, int delay);
@@ -171,7 +166,7 @@ void ui_event_screen_splash(lv_event_t *e)
         upanim_Animation(ui_splash_image_sls_logo, 100);
         upanim_Animation(ui_splash_small_label_smart_gadget, 200);
         upanim_Animation(ui_splash_small_label_demo, 300);
-        _ui_screen_change(&ui_screen_clock, LV_SCR_LOAD_ANIM_FADE_ON, 200, 1400, &ui_screen_clock_screen_init);
+        lv_screen_load_anim(ui_screen_clock, LV_SCREEN_LOAD_ANIM_FADE_ON, 200, 1400, false);
     }
 }
 
@@ -187,11 +182,11 @@ void ui_event_screen_clock(lv_event_t *e)
     }
     if (event_code == LV_EVENT_GESTURE &&  lv_indev_get_gesture_dir(lv_indev_active()) == LV_DIR_LEFT) {
         lv_indev_wait_release(lv_indev_active());
-        _ui_screen_change(&ui_screen_call, LV_SCR_LOAD_ANIM_FADE_ON, 10, 0, &ui_screen_call_screen_init);
+        lv_screen_load_anim(ui_screen_call, LV_SCREEN_LOAD_ANIM_FADE_ON, 10, 0, false);
     }
     if (event_code == LV_EVENT_GESTURE &&  lv_indev_get_gesture_dir(lv_indev_active()) == LV_DIR_RIGHT) {
         lv_indev_wait_release(lv_indev_active());
-        _ui_screen_change(&ui_screen_alarm, LV_SCR_LOAD_ANIM_FADE_ON, 0, 0, &ui_screen_alarm_screen_init);
+        lv_screen_load_anim(ui_screen_alarm, LV_SCREEN_LOAD_ANIM_FADE_ON, 0, 0, false);
     }
     if (event_code == LV_EVENT_SCREEN_LOAD_START) {
         hour_Animation(ui_clock_image_hour, 200);
@@ -213,11 +208,11 @@ void ui_event_screen_call(lv_event_t *e)
     }
     if (event_code == LV_EVENT_GESTURE &&  lv_indev_get_gesture_dir(lv_indev_active()) == LV_DIR_LEFT) {
         lv_indev_wait_release(lv_indev_active());
-        _ui_screen_change(&ui_screen_chat, LV_SCR_LOAD_ANIM_FADE_ON, 0, 0, &ui_screen_chat_screen_init);
+        lv_screen_load_anim(ui_screen_chat, LV_SCREEN_LOAD_ANIM_FADE_ON, 0, 0, false);
     }
     if (event_code == LV_EVENT_GESTURE &&  lv_indev_get_gesture_dir(lv_indev_active()) == LV_DIR_RIGHT) {
         lv_indev_wait_release(lv_indev_active());
-        _ui_screen_change(&ui_screen_clock, LV_SCR_LOAD_ANIM_FADE_ON, 0, 0, &ui_screen_clock_screen_init);
+        lv_screen_load_anim(ui_screen_clock, LV_SCREEN_LOAD_ANIM_FADE_ON, 0, 0, false);
     }
 }
 
@@ -234,11 +229,11 @@ void ui_event_screen_chat(lv_event_t *e)
     }
     if (event_code == LV_EVENT_GESTURE &&  lv_indev_get_gesture_dir(lv_indev_active()) == LV_DIR_RIGHT) {
         lv_indev_wait_release(lv_indev_active());
-        _ui_screen_change(&ui_screen_call, LV_SCR_LOAD_ANIM_FADE_ON, 0, 0, &ui_screen_call_screen_init);
+        lv_screen_load_anim(ui_screen_call, LV_SCREEN_LOAD_ANIM_FADE_ON, 0, 0, false);
     }
     if (event_code == LV_EVENT_GESTURE &&  lv_indev_get_gesture_dir(lv_indev_active()) == LV_DIR_LEFT) {
         lv_indev_wait_release(lv_indev_active());
-        _ui_screen_change(&ui_screen_music_player, LV_SCR_LOAD_ANIM_FADE_ON, 0, 0, &ui_screen_music_player_screen_init);
+        lv_screen_load_anim(ui_screen_music_player, LV_SCREEN_LOAD_ANIM_FADE_ON, 0, 0, false);
     }
 }
 
@@ -257,11 +252,11 @@ void ui_event_screen_music_player(lv_event_t *e)
     }
     if (event_code == LV_EVENT_GESTURE &&  lv_indev_get_gesture_dir(lv_indev_active()) == LV_DIR_RIGHT) {
         lv_indev_wait_release(lv_indev_active());
-        _ui_screen_change(&ui_screen_chat, LV_SCR_LOAD_ANIM_FADE_ON, 0, 0, &ui_screen_chat_screen_init);
+        lv_screen_load_anim(ui_screen_chat, LV_SCREEN_LOAD_ANIM_FADE_ON, 0, 0, false);
     }
     if (event_code == LV_EVENT_GESTURE &&  lv_indev_get_gesture_dir(lv_indev_active()) == LV_DIR_LEFT) {
         lv_indev_wait_release(lv_indev_active());
-        _ui_screen_change(&ui_screen_weather, LV_SCR_LOAD_ANIM_FADE_ON, 0, 0, &ui_screen_weather_screen_init);
+        lv_screen_load_anim(ui_screen_weather, LV_SCREEN_LOAD_ANIM_FADE_ON, 0, 0, false);
     }
 }
 
@@ -279,11 +274,11 @@ void ui_event_screen_weather(lv_event_t *e)
     }
     if (event_code == LV_EVENT_GESTURE &&  lv_indev_get_gesture_dir(lv_indev_active()) == LV_DIR_RIGHT) {
         lv_indev_wait_release(lv_indev_active());
-        _ui_screen_change(&ui_screen_music_player, LV_SCR_LOAD_ANIM_FADE_ON, 0, 0, &ui_screen_music_player_screen_init);
+        lv_screen_load_anim(ui_screen_music_player, LV_SCREEN_LOAD_ANIM_FADE_ON, 0, 0, false);
     }
     if (event_code == LV_EVENT_GESTURE &&  lv_indev_get_gesture_dir(lv_indev_active()) == LV_DIR_LEFT) {
         lv_indev_wait_release(lv_indev_active());
-        _ui_screen_change(&ui_screen_alarm, LV_SCR_LOAD_ANIM_FADE_ON, 0, 0, &ui_screen_alarm_screen_init);
+        lv_screen_load_anim(ui_screen_alarm, LV_SCREEN_LOAD_ANIM_FADE_ON, 0, 0, false);
     }
 }
 
@@ -301,11 +296,11 @@ void ui_event_screen_alarm(lv_event_t *e)
     }
     if (event_code == LV_EVENT_GESTURE &&  lv_indev_get_gesture_dir(lv_indev_active()) == LV_DIR_RIGHT) {
         lv_indev_wait_release(lv_indev_active());
-        _ui_screen_change(&ui_screen_weather, LV_SCR_LOAD_ANIM_FADE_ON, 0, 0, &ui_screen_weather_screen_init);
+        lv_screen_load_anim(ui_screen_weather, LV_SCREEN_LOAD_ANIM_FADE_ON, 0, 0, false);
     }
     if (event_code == LV_EVENT_GESTURE &&  lv_indev_get_gesture_dir(lv_indev_active()) == LV_DIR_LEFT) {
         lv_indev_wait_release(lv_indev_active());
-        _ui_screen_change(&ui_screen_clock, LV_SCR_LOAD_ANIM_FADE_ON, 0, 0, &ui_screen_clock_screen_init);
+        lv_screen_load_anim(ui_screen_clock, LV_SCREEN_LOAD_ANIM_FADE_ON, 0, 0, false);
     }
 }
 
@@ -325,7 +320,7 @@ void phone_app_squareline_ui_init(void)
 {
     lv_display_t *dispp = lv_display_get_default();
     lv_theme_t *theme = lv_theme_simple_init(dispp);
-    lv_disp_set_theme(dispp, theme);
+    lv_display_set_theme(dispp, theme);
     ui_screen_splash_screen_init();
     ui_screen_clock_screen_init();
     ui_screen_call_screen_init();
@@ -333,5 +328,5 @@ void phone_app_squareline_ui_init(void)
     ui_screen_music_player_screen_init();
     ui_screen_weather_screen_init();
     ui_screen_alarm_screen_init();
-    lv_disp_load_scr(ui_screen_splash);
+    lv_screen_load(ui_screen_splash);
 }
