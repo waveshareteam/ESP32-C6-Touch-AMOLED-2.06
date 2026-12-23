@@ -5,7 +5,7 @@
 The board-facing definitions were cross-checked against the repository schematic
 and the published Waveshare ESP-IDF board component. The source of truth for this
 repository remains the board revision represented by
-[`ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf`](../Schematic/ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf).
+[`ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf`](../hardware/schematic/ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf).
 
 ## Display and touch
 
@@ -24,7 +24,7 @@ repository remains the board revision represented by
 | Touch interrupt | 15 |
 
 The panel resolution is 410 × 502 pixels. The Arduino definitions in
-`examples/arduino/libraries/Mylibrary/pin_config.h` match this table.
+`examples/arduino/libraries/board_config/pin_config.h` match this table.
 
 ## Shared I²C and motion sensor
 

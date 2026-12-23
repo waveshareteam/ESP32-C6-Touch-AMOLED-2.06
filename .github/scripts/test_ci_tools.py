@@ -124,8 +124,8 @@ class RoutingTests(unittest.TestCase):
         "examples/esp-idf/02_demo",
     }
     arduino = {
-        "examples/arduino/01_demo",
-        "examples/arduino/02_demo",
+        "examples/arduino/examples/01_demo",
+        "examples/arduino/examples/02_demo",
     }
 
     def route(self, *changes):
@@ -135,7 +135,7 @@ class RoutingTests(unittest.TestCase):
         result = self.route(
             router.Change("M", "README.md"),
             router.Change("M", "examples/esp-idf/01_demo/README.md"),
-            router.Change("M", "examples/arduino/01_demo/README.md"),
+            router.Change("M", "examples/arduino/examples/01_demo/README.md"),
             router.Change("M", "examples/arduino/libraries/vendor/README.md"),
             router.Change("M", "firmware/README.md"),
         )
@@ -147,10 +147,10 @@ class RoutingTests(unittest.TestCase):
     def test_direct_sources_select_only_affected_examples(self) -> None:
         result = self.route(
             router.Change("M", "examples/esp-idf/01_demo/main/main.c"),
-            router.Change("M", "examples/arduino/02_demo/02_demo.ino"),
+            router.Change("M", "examples/arduino/examples/02_demo/02_demo.ino"),
         )
         self.assertEqual(result.idf_examples, ["examples/esp-idf/01_demo"])
-        self.assertEqual(result.arduino_examples, ["examples/arduino/02_demo"])
+        self.assertEqual(result.arduino_examples, ["examples/arduino/examples/02_demo"])
 
     def test_deleted_direct_source_selects_affected_example(self) -> None:
         result = self.route(
@@ -357,7 +357,7 @@ class MarkdownPolicyTests(unittest.TestCase):
         self.assertIn("product", homepage["required_quick_links"])
         self.assertEqual(
             config["docs_only_allowed_patterns"],
-            ["docs/assets/esp32-c6-touch-amoled-2.06.jpg"],
+            ["docs/images/esp32-c6-touch-amoled-2.06.jpg"],
         )
 
     def test_link_and_fragment_failures_are_reported(self) -> None:
@@ -434,7 +434,7 @@ class PackageTests(unittest.TestCase):
     def test_arduino_bundle_prefers_merged_binary(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             temporary = Path(temporary_directory)
-            project = temporary / "examples/arduino/01_demo"
+            project = temporary / "examples/arduino/examples/01_demo"
             build = temporary / "build"
             build.mkdir(parents=True)
             (build / "01_demo.ino.bin").write_bytes(b"application")
@@ -474,7 +474,7 @@ class PackageTests(unittest.TestCase):
     def test_arduino_bundle_rejects_ambiguous_merged_binary(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             temporary = Path(temporary_directory)
-            project = temporary / "examples/arduino/01_demo"
+            project = temporary / "examples/arduino/examples/01_demo"
             build = temporary / "build"
             build.mkdir(parents=True)
             (build / "first.merged.bin").write_bytes(b"first")
@@ -491,7 +491,7 @@ class PackageTests(unittest.TestCase):
     def test_arduino_bundle_requires_application_binary(self) -> None:
         with tempfile.TemporaryDirectory() as temporary_directory:
             temporary = Path(temporary_directory)
-            project = temporary / "examples/arduino/01_demo"
+            project = temporary / "examples/arduino/examples/01_demo"
             build = temporary / "build"
             build.mkdir(parents=True)
             (build / "bootloader.bin").write_bytes(b"bootloader")
@@ -550,7 +550,7 @@ class RuntimeRegressionTests(unittest.TestCase):
         ]
         for relative in examples:
             with self.subTest(example=relative):
-                sketch = (REPO_ROOT / "examples/arduino" / relative).read_text(encoding="utf-8")
+                sketch = (REPO_ROOT / "examples/arduino/examples" / relative).read_text(encoding="utf-8")
                 self.assertIn("LVGL_BUFFER_LINES = 20", sketch)
                 self.assertIn("uint8_t *disp_draw_buf", sketch)
                 self.assertIn("lv_color_format_get_size(LV_COLOR_FORMAT_RGB565)", sketch)
@@ -564,21 +564,21 @@ class RuntimeRegressionTests(unittest.TestCase):
                 self.assertIn("area->x1 = 0", sketch)
                 self.assertNotIn("screenWidth * screenHeight", sketch)
                 self.assertNotIn("while (FT3168->begin()", sketch)
-        clock = (REPO_ROOT / "examples/arduino" / examples[0]).read_text(encoding="utf-8")
+        clock = (REPO_ROOT / "examples/arduino/examples" / examples[0]).read_text(encoding="utf-8")
         self.assertNotIn("DIRECT_RENDER_MODE", clock)
         self.assertIn("RTC unavailable", clock)
-        qmi = (REPO_ROOT / "examples/arduino" / examples[1]).read_text(encoding="utf-8")
+        qmi = (REPO_ROOT / "examples/arduino/examples" / examples[1]).read_text(encoding="utf-8")
         self.assertIn("QMI8658 unavailable", qmi)
         self.assertIn("acc.x * 1000.0f", qmi)
         self.assertIn("-4000, 4000", qmi)
-        status = (REPO_ROOT / "examples/arduino" / examples[2]).read_text(encoding="utf-8")
+        status = (REPO_ROOT / "examples/arduino/examples" / examples[2]).read_text(encoding="utf-8")
         self.assertNotIn("lv_demo_widgets()", status)
         self.assertIn("Uptime:", status)
 
     def test_qmi_runtime_updates_and_logs_are_throttled_for_c6(self) -> None:
         sketch = (
             REPO_ROOT
-            / "examples/arduino/04_LVGL_QMI8658_ui/04_LVGL_QMI8658_ui.ino"
+            / "examples/arduino/examples/04_LVGL_QMI8658_ui/04_LVGL_QMI8658_ui.ino"
         ).read_text(encoding="utf-8")
         self.assertIn("QMI8658_BOARD_ADDRESS = 0x6B", sketch)
         self.assertIn("qmi.begin(Wire, QMI8658_BOARD_ADDRESS", sketch)

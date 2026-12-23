@@ -4,7 +4,7 @@
 
 面向开发板的定义已经与仓库原理图和已发布的 Waveshare ESP-IDF 开发板组件
 交叉核对。本仓库的硬件事实来源仍是
-[`ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf`](../Schematic/ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf)
+[`ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf`](../hardware/schematic/ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf)
 所代表的开发板版本。
 
 ## 显示与触摸
@@ -24,7 +24,7 @@
 | 触摸中断 | 15 |
 
 屏幕分辨率为 410 × 502。Arduino 定义
-`examples/arduino/libraries/Mylibrary/pin_config.h` 与此表一致。
+`examples/arduino/libraries/board_config/pin_config.h` 与此表一致。
 
 ## 共享 I²C 与运动传感器
 

@@ -2,7 +2,7 @@
   <h1>ESP32-C6-Touch-AMOLED-2.06</h1>
   <p><strong>搭载 2.06 英寸 410 × 502 QSPI AMOLED 触摸屏的 ESP32-C6 开发板</strong></p>
   <p><a href="README.md">English</a></p>
-  <p><img src="docs/assets/esp32-c6-touch-amoled-2.06.jpg" alt="ESP32-C6-Touch-AMOLED-2.06 开发板" width="420"></p>
+  <p><img src="docs/images/esp32-c6-touch-amoled-2.06.jpg" alt="ESP32-C6-Touch-AMOLED-2.06 开发板" width="420"></p>
   <p>
     <a href="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/esp-idf-examples.yml"><img alt="ESP-IDF Examples" src="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/esp-idf-examples.yml/badge.svg"></a>
     <a href="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/arduino-examples.yml"><img alt="Arduino Examples" src="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/arduino-examples.yml/badge.svg"></a>
@@ -41,7 +41,7 @@
 | 实时时钟 | PCF85063 |
 | 音频 | 板载音频编解码器、麦克风输入和扬声器输出 |
 | 板级支持 | 托管组件：[`waveshare/esp32_c6_touch_amoled_2_06`](https://components.espressif.com/components/waveshare/esp32_c6_touch_amoled_2_06) |
-| 硬件文件 | [原理图](Schematic/ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf)和[已核验引脚表](docs/hardware_ZH.md) |
+| 硬件文件 | [原理图](hardware/schematic/ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf)和[已核验引脚表](docs/hardware_ZH.md) |
 
 ## 📦 固件制品
 
@@ -83,12 +83,12 @@ flash.bat --port PORT
 
 | 示例 | 重点 |
 | --- | --- |
-| [01_HelloWorld](examples/arduino/01_HelloWorld/) | 显示屏启动 |
-| [02_GFX_AsciiTable](examples/arduino/02_GFX_AsciiTable/) | GFX 文本与字符渲染 |
-| [03_LVGL_PCF85063_simpleTime](examples/arduino/03_LVGL_PCF85063_simpleTime/) | 使用 LVGL 显示 RTC 时间 |
-| [04_LVGL_QMI8658_ui](examples/arduino/04_LVGL_QMI8658_ui/) | 使用 LVGL 显示 IMU 数据 |
-| [05_LVGL_AXP2101_ADC_Data](examples/arduino/05_LVGL_AXP2101_ADC_Data/) | 使用 LVGL 显示电源遥测 |
-| [06_LVGL_Arduino_v9](examples/arduino/06_LVGL_Arduino_v9/) | LVGL 9 功能演示 |
+| [01_HelloWorld](examples/arduino/examples/01_HelloWorld/) | 显示屏启动 |
+| [02_GFX_AsciiTable](examples/arduino/examples/02_GFX_AsciiTable/) | GFX 文本与字符渲染 |
+| [03_LVGL_PCF85063_simpleTime](examples/arduino/examples/03_LVGL_PCF85063_simpleTime/) | 使用 LVGL 显示 RTC 时间 |
+| [04_LVGL_QMI8658_ui](examples/arduino/examples/04_LVGL_QMI8658_ui/) | 使用 LVGL 显示 IMU 数据 |
+| [05_LVGL_AXP2101_ADC_Data](examples/arduino/examples/05_LVGL_AXP2101_ADC_Data/) | 使用 LVGL 显示电源遥测 |
+| [06_LVGL_Arduino_v9](examples/arduino/examples/06_LVGL_Arduino_v9/) | LVGL 9 功能演示 |
 
 随仓库提供的 Arduino 库位于
 [`examples/arduino/libraries`](examples/arduino/libraries/)。这些库自带的上游
@@ -118,7 +118,7 @@ flash.bat --port PORT
 | [`examples/arduino/`](examples/arduino/) | 一方 Arduino 草图和随仓库提供的库 |
 | [`firmware/`](firmware/) | 工厂烧录与恢复镜像 |
 | [`releases/`](releases/) | 固件打包工具 |
-| [`Schematic/`](Schematic/) | 公开原理图文件 |
+| [`hardware/schematic/`](hardware/schematic/) | 公开原理图文件 |
 | [`config/`](config/) | CI 工具链版本和开发板选项 |
 | [`docs/`](docs/) | CI、组件、硬件和固件说明 |
 

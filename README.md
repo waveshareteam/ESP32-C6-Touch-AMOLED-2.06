@@ -2,7 +2,7 @@
   <h1>ESP32-C6-Touch-AMOLED-2.06</h1>
   <p><strong>ESP32-C6 2.06-inch 410 × 502 QSPI AMOLED touch development board</strong></p>
   <p><a href="README_ZH.md">简体中文</a></p>
-  <p><img src="docs/assets/esp32-c6-touch-amoled-2.06.jpg" alt="ESP32-C6-Touch-AMOLED-2.06 development board" width="420"></p>
+  <p><img src="docs/images/esp32-c6-touch-amoled-2.06.jpg" alt="ESP32-C6-Touch-AMOLED-2.06 development board" width="420"></p>
   <p>
     <a href="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/esp-idf-examples.yml"><img alt="ESP-IDF Examples" src="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/esp-idf-examples.yml/badge.svg"></a>
     <a href="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/arduino-examples.yml"><img alt="Arduino Examples" src="https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/arduino-examples.yml/badge.svg"></a>
@@ -43,7 +43,7 @@ interfaces in a compact watch-style development platform.
 | Real-time clock | PCF85063 |
 | Audio | Onboard audio codec, microphone input, and speaker output |
 | Board support | Managed component: [`waveshare/esp32_c6_touch_amoled_2_06`](https://components.espressif.com/components/waveshare/esp32_c6_touch_amoled_2_06) |
-| Hardware files | [Schematic](Schematic/ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf) and [verified pin map](docs/hardware.md) |
+| Hardware files | [Schematic](hardware/schematic/ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf) and [verified pin map](docs/hardware.md) |
 
 ## 📦 Firmware Artifacts
 
@@ -88,12 +88,12 @@ artifact and is not rebuilt by CI. See
 
 | Example | Focus |
 | --- | --- |
-| [01_HelloWorld](examples/arduino/01_HelloWorld/) | Display bring-up |
-| [02_GFX_AsciiTable](examples/arduino/02_GFX_AsciiTable/) | GFX text and character rendering |
-| [03_LVGL_PCF85063_simpleTime](examples/arduino/03_LVGL_PCF85063_simpleTime/) | RTC time display with LVGL |
-| [04_LVGL_QMI8658_ui](examples/arduino/04_LVGL_QMI8658_ui/) | IMU data display with LVGL |
-| [05_LVGL_AXP2101_ADC_Data](examples/arduino/05_LVGL_AXP2101_ADC_Data/) | Power telemetry display with LVGL |
-| [06_LVGL_Arduino_v9](examples/arduino/06_LVGL_Arduino_v9/) | LVGL 9 feature demo |
+| [01_HelloWorld](examples/arduino/examples/01_HelloWorld/) | Display bring-up |
+| [02_GFX_AsciiTable](examples/arduino/examples/02_GFX_AsciiTable/) | GFX text and character rendering |
+| [03_LVGL_PCF85063_simpleTime](examples/arduino/examples/03_LVGL_PCF85063_simpleTime/) | RTC time display with LVGL |
+| [04_LVGL_QMI8658_ui](examples/arduino/examples/04_LVGL_QMI8658_ui/) | IMU data display with LVGL |
+| [05_LVGL_AXP2101_ADC_Data](examples/arduino/examples/05_LVGL_AXP2101_ADC_Data/) | Power telemetry display with LVGL |
+| [06_LVGL_Arduino_v9](examples/arduino/examples/06_LVGL_Arduino_v9/) | LVGL 9 feature demo |
 
 Bundled Arduino libraries live under
 [`examples/arduino/libraries`](examples/arduino/libraries/). Their upstream
@@ -125,7 +125,7 @@ The machine-readable source for toolchain versions and board options is
 | [`examples/arduino/`](examples/arduino/) | First-party Arduino sketches and bundled libraries |
 | [`firmware/`](firmware/) | Factory flashing and recovery image |
 | [`releases/`](releases/) | Firmware packaging tools |
-| [`Schematic/`](Schematic/) | Public schematic files |
+| [`hardware/schematic/`](hardware/schematic/) | Public schematic files |
 | [`config/`](config/) | CI toolchain versions and board options |
 | [`docs/`](docs/) | CI, component, hardware, and firmware notes |
 

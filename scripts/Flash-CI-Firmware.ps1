@@ -26,8 +26,8 @@ $Items = @(
 $SourceProjects = @(
     'examples/esp-idf/01_AXP2101', 'examples/esp-idf/02_lvgl_demo_v9',
     'examples/esp-idf/03_esp-brookesia', 'examples/esp-idf/04_qmi8658',
-    'examples/esp-idf/05_Spec_Analyzer', 'examples/arduino/01_HelloWorld', 'examples/arduino/02_GFX_AsciiTable',
-    'examples/arduino/03_LVGL_PCF85063_simpleTime', 'examples/arduino/04_LVGL_QMI8658_ui', 'examples/arduino/05_LVGL_AXP2101_ADC_Data', 'examples/arduino/06_LVGL_Arduino_v9'
+    'examples/esp-idf/05_Spec_Analyzer', 'examples/arduino/examples/01_HelloWorld', 'examples/arduino/examples/02_GFX_AsciiTable',
+    'examples/arduino/examples/03_LVGL_PCF85063_simpleTime', 'examples/arduino/examples/04_LVGL_QMI8658_ui', 'examples/arduino/examples/05_LVGL_AXP2101_ADC_Data', 'examples/arduino/examples/06_LVGL_Arduino_v9'
 )
 for ($itemIndex = 0; $itemIndex -lt $Items.Count; ++$itemIndex) { $Items[$itemIndex] | Add-Member -NotePropertyName SourceProject -NotePropertyValue $SourceProjects[$itemIndex] }
 

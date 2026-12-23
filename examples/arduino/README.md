@@ -22,17 +22,17 @@ application partition with FATFS space.
 
 Compile with `examples/arduino/libraries` as an additional library root. The board
 pin definitions are registered as the `ESP32-C6-Touch-AMOLED-2.06 Board Config`
-library in `libraries/Mylibrary` for compatibility with the existing sketches.
+library in `libraries/board_config` for compatibility with the existing sketches.
 
 LVGL's configuration file is stored at `libraries/lv_conf.h`. Before compiling an
 LVGL sketch with Arduino CLI, copy it into the sketch directory:
 
 ```sh
-cp examples/arduino/libraries/lv_conf.h examples/arduino/06_LVGL_Arduino_v9/lv_conf.h
+cp examples/arduino/libraries/lv_conf.h examples/arduino/examples/06_LVGL_Arduino_v9/lv_conf.h
 arduino-cli compile \
   --fqbn "esp32:esp32:esp32c6:CDCOnBoot=cdc,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB" \
   --libraries examples/arduino/libraries \
-  examples/arduino/06_LVGL_Arduino_v9
+  examples/arduino/examples/06_LVGL_Arduino_v9
 ```
 
 The CI copy is temporary and is not committed.

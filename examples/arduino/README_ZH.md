@@ -19,18 +19,18 @@ esp32:esp32:esp32c6:CDCOnBoot=cdc,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB
 ## 随仓库提供的库
 
 编译时把 `examples/arduino/libraries` 作为额外库根目录。开发板引脚定义注册为
-`libraries/Mylibrary` 中的 `ESP32-C6-Touch-AMOLED-2.06 Board Config` 库，
+`libraries/board_config` 中的 `ESP32-C6-Touch-AMOLED-2.06 Board Config` 库，
 以兼容现有草图。
 
 LVGL 配置文件保存在 `libraries/lv_conf.h`。使用 Arduino CLI 编译 LVGL 草图
 前，把它复制到草图目录：
 
 ```sh
-cp examples/arduino/libraries/lv_conf.h examples/arduino/06_LVGL_Arduino_v9/lv_conf.h
+cp examples/arduino/libraries/lv_conf.h examples/arduino/examples/06_LVGL_Arduino_v9/lv_conf.h
 arduino-cli compile \
   --fqbn "esp32:esp32:esp32c6:CDCOnBoot=cdc,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB" \
   --libraries examples/arduino/libraries \
-  examples/arduino/06_LVGL_Arduino_v9
+  examples/arduino/examples/06_LVGL_Arduino_v9
 ```
 
 CI 中的复制是临时操作，不会提交。
