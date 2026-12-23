@@ -5,8 +5,14 @@
   "tier": 0,
   "target": "esp32c6",
   "esp_idf": { "versions": ["v6.1.1"] },
+  "board_manager": { "board": "esp32_c6_touch_amoled_2_06" },
   "arduino": {
     "core": "3.3.11",
     "fqbn": "esp32:esp32:esp32c6:CDCOnBoot=cdc,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB"
+  },
+  "overrides": {
+    "ci_routing": {
+      "esp_idf_shared_patterns": ["examples/esp-idf/common/**"]
+    }
   }
 }
