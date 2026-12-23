@@ -1,5 +1,5 @@
 idf_component_register(
-    PRIV_REQUIRES c6_bus
+    PRIV_REQUIRES c6_bus brookesia_core brookesia_app_squareline_demo
     SRCS "main.cpp" "../../common/c6_display.c"
     INCLUDE_DIRS "." "../../common")
 
