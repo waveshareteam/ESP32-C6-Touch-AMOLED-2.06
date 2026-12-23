@@ -1,4 +1,6 @@
 dependencies:
+  waveshare/waveshare_boards:
+    version: "0.3.9"
   idf:
     version: ">=5.5.0"
   cube32esp/xpowerslib:

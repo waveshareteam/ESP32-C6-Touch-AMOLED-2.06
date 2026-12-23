@@ -4,13 +4,12 @@
 #include "esp_log.h"
 #include "nvs_flash.h"
 #include "lvgl.h"
-#include "bsp/esp-bsp.h"
-#include "bsp/display.h"
+#include "c6_display.h"
+#include "c6_bus.h"
 #include "qmi8658.h"
 
 static const char *TAG = "QMI8658_DEMO";
 
-i2c_master_bus_handle_t bus_handle;
 static lv_obj_t *label;
 
 static void imu_display_task(void *arg)
@@ -31,9 +30,10 @@ static void imu_display_task(void *arg)
                      "AccelZ: %.3f m/s",
                      data.accelX, data.accelY, data.accelZ);
 
-            bsp_display_lock(pdMS_TO_TICKS(100));
-            lv_label_set_text(label, buf);
-            bsp_display_unlock();
+            if (lvgl_port_lock(pdMS_TO_TICKS(100))) {
+                lv_label_set_text(label, buf);
+                lvgl_port_unlock();
+            }
         }
         else
         {
@@ -54,16 +54,16 @@ void app_main(void)
     }
     ESP_ERROR_CHECK(ret);
 
-    lv_display_t *disp = bsp_display_start();
-    bsp_display_backlight_on();
+    ESP_ERROR_CHECK(c6_display_start(NULL));
 
-    bsp_display_lock(pdMS_TO_TICKS(200));
+    ESP_ERROR_CHECK(lvgl_port_lock(pdMS_TO_TICKS(200)) ? ESP_OK : ESP_ERR_TIMEOUT);
     label = lv_label_create(lv_screen_active());
     lv_obj_align(label, LV_ALIGN_CENTER, 0, 0);
     lv_label_set_text(label, "Initializing QMI8658...");
-    bsp_display_unlock();
+    lvgl_port_unlock();
 
-    bus_handle = bsp_i2c_get_handle();
+    i2c_master_bus_handle_t bus_handle;
+    ESP_ERROR_CHECK(c6_get_i2c(&bus_handle));
 
     static qmi8658_dev_t dev;
     ESP_ERROR_CHECK(qmi8658_init(&dev, bus_handle, QMI8658_ADDRESS_HIGH));
