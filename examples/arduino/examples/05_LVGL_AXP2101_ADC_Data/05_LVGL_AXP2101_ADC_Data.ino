@@ -34,7 +34,7 @@ Arduino_DataBus *bus = new Arduino_ESP32QSPI(
 
 Arduino_GFX *gfx = new Arduino_CO5300(bus, LCD_RESET /* RST */,
                                       0 /* rotation */, LCD_WIDTH, LCD_HEIGHT,
-                                      22 /* col_offset1 */,
+                                      LCD_COLUMN_OFFSET /* col_offset1 */,
                                       0 /* row_offset1 */,
                                       0 /* col_offset2 */,
                                       0 /* row_offset2 */);
@@ -45,7 +45,7 @@ std::shared_ptr<Arduino_IIC_DriveBus> IIC_Bus =
 
 void Arduino_IIC_Touch_Interrupt(void);
 
-std::unique_ptr<Arduino_IIC> FT3168(new Arduino_FT3x68(IIC_Bus, FT3168_DEVICE_ADDRESS,
+std::unique_ptr<Arduino_IIC> FT3168(new Arduino_FT3x68(IIC_Bus, TP_FT_I2C_ADDR,
                                                        DRIVEBUS_DEFAULT_VALUE, TP_INT, Arduino_IIC_Touch_Interrupt));
 
 void Arduino_IIC_Touch_Interrupt(void) {

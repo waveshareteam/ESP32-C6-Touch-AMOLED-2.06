@@ -12,7 +12,7 @@ Arduino_DataBus *bus = new Arduino_ESP32QSPI(
 
 Arduino_GFX *gfx = new Arduino_CO5300(bus, LCD_RESET /* RST */,
                                       0 /* rotation */,  LCD_WIDTH, LCD_HEIGHT,
-                                      22 /* col_offset1 */,
+                                      LCD_COLUMN_OFFSET /* col_offset1 */,
                                       0 /* row_offset1 */,
                                       0 /* col_offset2 */,
                                       0 /* row_offset2 */);
