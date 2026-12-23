@@ -1,0 +1,25 @@
+name: Board checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: waveshareteam/esp32-repo-template
+          ref: v1
+          path: .ci-template
+      - name: Check board assumptions and bilingual documentation
+        run: python3 -m unittest discover -s .github/scripts
+      - name: Check the hardware validation queue without a board
+        run: pwsh -NoProfile -File .github/scripts/Flash-CI-Firmware.ps1 -SelfTest

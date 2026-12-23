@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/waveshareteam/esp32-repo-template/v1/schema/product.schema.json",
+  "product": "ESP32-C6-Touch-AMOLED-2.06",
+  "product_url": "https://www.waveshare.com/esp32-c6-touch-amoled-2.06.htm",
+  "tier": 0,
+  "target": "esp32c6",
+  "esp_idf": { "versions": ["v6.1.1"] },
+  "arduino": {
+    "core": "3.3.11",
+    "fqbn": "esp32:esp32:esp32c6:CDCOnBoot=cdc,FlashSize=16M,PartitionScheme=app3M_fat9M_16MB"
+  }
+}

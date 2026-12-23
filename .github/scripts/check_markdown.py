@@ -20,17 +20,16 @@ from typing import Iterable
 
 
 DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG_PATH = Path("config/markdown-audit.json")
+DEFAULT_CONFIG_PATH = Path(".ci-template/defaults/markdown-audit.json")
 PAIR_ROOT_FILES = ("README.md", "CONTRIBUTING.md", "SUPPORT.md", "SECURITY.md")
 PAIR_EXAMPLE_FILES = (
     "examples/arduino/README.md",
     "examples/esp-idf/README.md",
     "firmware/README.md",
-    "releases/README.md",
 )
 QUICK_LINK_ICONS = {
-    "product": "🌐",
-    "documentation": "📚",
+    "product": "🛒",
+    "documentation": "📖",
     "esp_idf": "🧩",
     "arduino": "🔧",
     "firmware": "📦",
@@ -145,6 +144,8 @@ def discover_english_docs(root: Path) -> list[Path]:
         path = root / relative
         if path.is_file():
             paths.add(path)
+    for pattern in ("examples/esp-idf/*/main", "examples/arduino/examples/*/*.ino"):
+        paths.update(entry.parent / "README.md" for entry in root.glob(pattern))
     docs_root = root / "docs"
     if docs_root.is_dir():
         for path in docs_root.rglob("*.md"):
@@ -437,6 +438,8 @@ def homepage_findings(root: Path, config: dict[str, object]) -> list[Finding]:
             chinese_name = str(raw_profile["chinese"])
             required_components = set(raw_profile["required_components"])
             quick_roles = list(raw_profile["required_quick_links"])
+            if "arduino" not in quick_roles and (root / "examples/arduino/examples").is_dir():
+                quick_roles.insert(quick_roles.index("esp_idf") + 1, "arduino")
             expected_h2 = list(raw_profile["required_h2_icons"])
         except (KeyError, TypeError) as error:
             raise MarkdownPolicyError(f"Invalid homepage pair: {error}") from error
@@ -551,6 +554,8 @@ def homepage_pair_findings(
         badge_missing = False
         if "build" in required_badges:
             badge_missing = badge_missing or "actions/workflows/" not in header or "badge.svg" not in header
+        if "release" in required_badges:
+            badge_missing = badge_missing or "shields.io/github/v/release/" not in header
         if "license" in required_badges:
             badge_missing = badge_missing or "shields.io/github/license/" not in header
         if "badges" in required_components and badge_missing:
@@ -559,7 +564,7 @@ def homepage_pair_findings(
                     "HOMEPAGE_BADGES_MISSING",
                     name,
                     1,
-                    "expected build and license badges",
+                    "expected build, release and license badges",
                 )
             )
         quick_icons = sorted(

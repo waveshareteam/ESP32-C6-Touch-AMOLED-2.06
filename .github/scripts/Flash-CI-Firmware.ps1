@@ -10,26 +10,42 @@ $ErrorActionPreference = 'Stop'
 
 $Repo = 'waveshareteam/ESP32-C6-Touch-AMOLED-2.06'
 $DefaultStartIndex = 1
-$Items = @(
-    [pscustomobject]@{ Index = 1; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-01-axp2101-v6.1.1'; Framework = 'esp-idf'; Version = 'v6.1.1' },
-    [pscustomobject]@{ Index = 2; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-02-lvgl-demo-v9-v6.1.1'; Framework = 'esp-idf'; Version = 'v6.1.1' },
-    [pscustomobject]@{ Index = 3; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-03-esp-brookesia-v6.1.1'; Framework = 'esp-idf'; Version = 'v6.1.1' },
-    [pscustomobject]@{ Index = 4; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-04-qmi8658-v6.1.1'; Framework = 'esp-idf'; Version = 'v6.1.1' },
-    [pscustomobject]@{ Index = 5; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-05-spec-analyzer-v6.1.1'; Framework = 'esp-idf'; Version = 'v6.1.1' },
-    [pscustomobject]@{ Index = 6; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-01-helloworld-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' },
-    [pscustomobject]@{ Index = 7; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-02-gfx-asciitable-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' },
-    [pscustomobject]@{ Index = 8; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-03-lvgl-pcf85063-simpletime-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' },
-    [pscustomobject]@{ Index = 9; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-04-lvgl-qmi8658-ui-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' },
-    [pscustomobject]@{ Index = 10; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-05-lvgl-axp2101-adc-data-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' },
-    [pscustomobject]@{ Index = 11; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-06-lvgl-arduino-v9-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' }
-)
-$SourceProjects = @(
-    'examples/esp-idf/01_AXP2101', 'examples/esp-idf/02_lvgl_demo_v9',
-    'examples/esp-idf/03_esp-brookesia', 'examples/esp-idf/04_qmi8658',
-    'examples/esp-idf/05_Spec_Analyzer', 'examples/arduino/examples/01_HelloWorld', 'examples/arduino/examples/02_GFX_AsciiTable',
-    'examples/arduino/examples/03_LVGL_PCF85063_simpleTime', 'examples/arduino/examples/04_LVGL_QMI8658_ui', 'examples/arduino/examples/05_LVGL_AXP2101_ADC_Data', 'examples/arduino/examples/06_LVGL_Arduino_v9'
-)
-for ($itemIndex = 0; $itemIndex -lt $Items.Count; ++$itemIndex) { $Items[$itemIndex] | Add-Member -NotePropertyName SourceProject -NotePropertyValue $SourceProjects[$itemIndex] }
+$RepoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))
+$Product = Get-Content -LiteralPath (Join-Path $RepoRoot '.github/product.json') -Raw | ConvertFrom-Json
+if ($Product.product -ne 'ESP32-C6-Touch-AMOLED-2.06' -or $Product.target -ne 'esp32c6') {
+    throw 'Unexpected product configuration.'
+}
+
+# Match the shared workflow's example names and artifact names exactly.
+$Items = @()
+foreach ($framework in @('esp-idf', 'arduino')) {
+    if ($framework -eq 'esp-idf') {
+        $root = 'examples/esp-idf'
+        $versions = @($Product.esp_idf.versions)
+    } else {
+        $root = 'examples/arduino/examples'
+        $versions = @($Product.arduino.core)
+    }
+    foreach ($project in (Get-ChildItem -Directory -LiteralPath (Join-Path $RepoRoot $root) | Sort-Object Name)) {
+        if ($framework -eq 'esp-idf') {
+            if (-not (Test-Path (Join-Path $project.FullName 'CMakeLists.txt') -PathType Leaf) -or
+                -not (Test-Path (Join-Path $project.FullName 'main') -PathType Container)) { continue }
+        } elseif (-not (Get-ChildItem -LiteralPath $project.FullName -Filter '*.ino' -File)) { continue }
+        foreach ($version in $versions) {
+            $suffix = if ($framework -eq 'arduino') { "arduino-$version" } else { $version }
+            $Items += [pscustomobject]@{
+                Index = $Items.Count + 1
+                Workflow = 'build.yml'
+                Artifact = "firmware-$framework-$($project.Name)-$version"
+                Package = "$($Product.product)-$($project.Name)-$suffix"
+                SourceProject = "$root/$($project.Name)"
+                Framework = $framework
+                Version = $version
+            }
+        }
+    }
+}
+if ($Items.Count -eq 0) { throw 'No product examples found.' }
 
 function Test-Port([string]$Value) { return $Value -match '^COM\d+$' }
 function Get-NextProgress([int]$CurrentIndex, [int[]]$ConfirmedIndexes, [int]$ItemCount) {
@@ -65,6 +81,42 @@ function Get-FileSha256([string]$Path) {
     }
 }
 
+function Test-PackageManifest([string]$PackageDir, $Item, [string]$FinalSha) {
+    $manifestPath = Join-Path $PackageDir 'manifest.json'
+    if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) { throw 'Package manifest.json is missing.' }
+    $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+    if ($manifest.name -cne $Item.Package -or $manifest.git_sha -ne $FinalSha -or
+        $manifest.target -ne 'esp32c6' -or $manifest.framework -ne $Item.Framework -or
+        $manifest.framework_version -ne $Item.Version -or $manifest.project -cne $Item.SourceProject) {
+        throw 'Package manifest identity does not match the selected item and local HEAD.'
+    }
+    if ($manifest.baud -ne '460800' -or @($manifest.files).Count -lt 1) { throw 'Package manifest flash metadata is incomplete or unsafe.' }
+    $plan = @(); $offsets = @{}
+    foreach ($file in @($manifest.files)) {
+        $relativePath = [string]$file.file
+        if ($relativePath -cnotmatch '^bin/[A-Za-z0-9_.-]+\.bin$') { throw "Unexpected binary path: $relativePath" }
+        if (-not (Test-RelativePackagePath $PackageDir $relativePath) -or [string]$file.sha256 -notmatch '^[0-9a-fA-F]{64}$' -or [int64]$file.size -le 0) { throw "Manifest file metadata is unsafe: $relativePath" }
+        $fullPath = Join-Path $PackageDir $relativePath
+        if (-not (Test-Path -LiteralPath $fullPath -PathType Leaf)) { throw "Manifest file is missing: $relativePath" }
+        $actual = Get-FileSha256 $fullPath
+        if ($actual -ne [string]$file.sha256 -or [int64](Get-Item -LiteralPath $fullPath).Length -ne [int64]$file.size) { throw "Manifest checksum or size verification failed: $relativePath" }
+        if ([string]$file.offset -notmatch '^0x[0-9a-fA-F]+$') { throw "Manifest flash offset is invalid: $relativePath" }
+        $offset = [Convert]::ToInt64(([string]$file.offset).Substring(2), 16)
+        if ($offset -lt 0 -or $offsets.ContainsKey($offset) -or $offset + [int64]$file.size -gt 16MB) { throw "Manifest flash range is unsafe: $relativePath" }
+        $offsets[$offset] = $true
+        $plan += [pscustomobject]@{ Offset = $offset; Size = [int64]$file.size; Path = $fullPath }
+    }
+    if ($plan.Count -lt 1) { throw 'Package manifest contains no flashable files.' }
+    $orderedPlan = @($plan | Sort-Object Offset)
+    for ($index = 1; $index -lt $orderedPlan.Count; ++$index) {
+        $previous = $orderedPlan[$index - 1]
+        if ($previous.Offset + $previous.Size -gt $orderedPlan[$index].Offset) {
+            throw 'Package manifest contains overlapping flash ranges.'
+        }
+    }
+    return $orderedPlan
+}
+
 if ($SelfTest) {
     $current = $DefaultStartIndex; $confirmed = @(); $transitions = 0
     while ($current -lt $Items.Count) { $next = Get-NextProgress $current $confirmed $Items.Count; if ($next.Completed -or $next.CurrentIndex -ne ($current + 1)) { throw 'SelfTest expected one-item progress.' }; $current = $next.CurrentIndex; $confirmed = @($next.ConfirmedIndexes); $transitions++ }
@@ -74,7 +126,7 @@ if ($SelfTest) {
     if ($reset.CurrentIndex -ne 1 -or @($reset.ConfirmedIndexes).Count -ne 0) { throw 'SelfTest did not reset state for a new SHA.' }
     $missing = Get-StateForFinalSha ([pscustomobject]@{ FinalSha = 'expected' }) 'expected' ''
     if ($missing.CurrentIndex -ne 1 -or @($missing.ConfirmedIndexes).Count -ne 0) { throw 'SelfTest did not reset incomplete state.' }
-    if ((Test-RelativePackagePath 'C:\package' '..\escape.bin') -or (Test-RelativePackagePath 'C:\package' 'C:\escape.bin') -or -not (Test-RelativePackagePath 'C:\package' 'firmware\app.bin')) { throw 'SelfTest relative manifest path validation failed.' }
+    if ((Test-RelativePackagePath $RepoRoot '../escape.bin') -or (Test-RelativePackagePath $RepoRoot $RepoRoot) -or -not (Test-RelativePackagePath $RepoRoot 'bin/app.bin')) { throw 'SelfTest relative manifest path validation failed.' }
     Write-Output "SELF_TEST_OK startIndex=1 transitions=$transitions completed=$($Items.Count)"
     return
 }
@@ -91,7 +143,6 @@ function Resolve-DefaultPort {
     throw 'Unable to identify exactly one ESP32-C6 USB serial port; pass -Port COMx.'
 }
 
-$RepoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $StateRoot = Join-Path $env:LOCALAPPDATA 'Waveshare\ESP32-C6-Touch-AMOLED-2.06\ci-firmware'
 $StatePath = Join-Path $StateRoot 'state-v3.json'
 function Resolve-Executable([string]$Name, [string[]]$Fallbacks) {
@@ -155,16 +206,22 @@ function Assert-ReadyPullRequest([string]$GhExe, [string]$Branch, [string]$Final
     if ($headRefOid -notmatch '^[0-9a-fA-F]{40}$' -or -not [string]::Equals($headRefOid, $FinalSha, [System.StringComparison]::OrdinalIgnoreCase)) { throw 'Refusing to continue: the pull request head must be the complete local HEAD SHA.' }
 }
 function Resolve-ArtifactRuns([string]$GhExe, [string]$FinalSha) {
-    $runByWorkflow = @{}
-    foreach ($workflow in @($Items.Workflow | Sort-Object -Unique)) {
-        $raw = (& $GhExe run list --repo $Repo --workflow $workflow --commit $FinalSha --status success --limit 20 --json databaseId,headSha,createdAt 2>&1 | Out-String)
-        if ($LASTEXITCODE -ne 0) { throw "Unable to list successful $workflow runs: $raw" }
-        $runs = @($raw | ConvertFrom-Json | Where-Object { $_.headSha -eq $FinalSha } | Sort-Object createdAt -Descending)
-        if ($runs.Count -lt 1) { throw "No successful $workflow run exists for local HEAD $FinalSha; refusing to use another artifact." }
-        if ([string]$runs[0].headSha -ne $FinalSha) { throw "Resolved $workflow run does not match local HEAD $FinalSha." }
-        $runByWorkflow[$workflow] = [string]$runs[0].databaseId
+    # Pull request runs package the merge commit. Require the exact checkout and a complete queue.
+    $workflow = $Items[0].Workflow
+    $raw = (& $GhExe run list --repo $Repo --workflow $workflow --event workflow_dispatch --commit $FinalSha --status success --limit 20 --json databaseId,headSha,createdAt 2>&1 | Out-String)
+    if ($LASTEXITCODE -ne 0) { throw "Unable to list successful $workflow runs: $raw" }
+    $runs = @($raw | ConvertFrom-Json)
+    foreach ($run in ($runs | Sort-Object createdAt -Descending)) {
+        if ($run.headSha -ne $FinalSha) { continue }
+        $runId = [string]$run.databaseId
+        $data = (& $GhExe api "repos/$Repo/actions/runs/$runId/artifacts?per_page=100" 2>&1 | Out-String)
+        if ($LASTEXITCODE -ne 0) { throw "Unable to inspect artifacts for run $runId." }
+        $available = @(($data | ConvertFrom-Json).artifacts | Where-Object { -not $_.expired } | ForEach-Object { $_.name })
+        if (@($Items | Where-Object { $_.Artifact -cnotin $available }).Count -gt 0) { continue }
+        foreach ($item in $Items) { $item | Add-Member -NotePropertyName Run -NotePropertyValue $runId -Force }
+        return
     }
-    foreach ($item in $Items) { $item | Add-Member -NotePropertyName Run -NotePropertyValue $runByWorkflow[$item.Workflow] -Force }
+    throw "Run $workflow manually with all examples on the branch at $FinalSha first."
 }
 function Ensure-StateRoot { if (-not (Test-Path -LiteralPath $StateRoot)) { New-Item -ItemType Directory -Path $StateRoot | Out-Null } }
 function Read-State([string]$FinalSha) {
@@ -191,43 +248,12 @@ function Find-PackageDirectory([string]$DownloadDir) {
     if ($manifests.Count -ne 1) { throw 'Expected exactly one manifest.json in the downloaded artifact.' }
     return $manifests[0].DirectoryName
 }
-function Test-PackageManifest([string]$PackageDir, $Item, [string]$FinalSha) {
-    $manifestPath = Join-Path $PackageDir 'manifest.json'
-    if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) { throw 'Package manifest.json is missing.' }
-    $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
-    if ($manifest.schema_version -ne 1 -or $manifest.board -ne 'ESP32-C6-Touch-AMOLED-2.06' -or $manifest.git_sha -ne $FinalSha -or $manifest.chip -ne 'esp32c6' -or $manifest.framework -ne $Item.Framework -or $manifest.framework_version -ne $Item.Version -or $manifest.source_project -ne $Item.SourceProject) { throw 'Package manifest identity does not match the selected item and local HEAD.' }
-    if ($manifest.flash.baud -ne 921600 -or @($manifest.files).Count -lt 1) { throw 'Package manifest flash metadata is incomplete or unsafe.' }
-    $plan = @(); $offsets = @{}
-    foreach ($file in @($manifest.files)) {
-        $relativePath = [string]$file.archive_path
-        if (-not (Test-RelativePackagePath $PackageDir $relativePath) -or [string]$file.sha256 -notmatch '^[0-9a-fA-F]{64}$' -or [int64]$file.size -le 0) { throw "Manifest file metadata is unsafe: $relativePath" }
-        $fullPath = Join-Path $PackageDir $relativePath
-        if (-not (Test-Path -LiteralPath $fullPath -PathType Leaf)) { throw "Manifest file is missing: $relativePath" }
-        $actual = Get-FileSha256 $fullPath
-        if ($actual -ne [string]$file.sha256 -or [int64](Get-Item -LiteralPath $fullPath).Length -ne [int64]$file.size) { throw "Manifest checksum or size verification failed: $relativePath" }
-        if ($null -ne $file.offset -and [string]$file.offset -ne '') {
-            if ([string]$file.offset -notmatch '^0x[0-9a-fA-F]+$') { throw "Manifest flash offset is invalid: $relativePath" }
-            $offset = [Convert]::ToInt64(([string]$file.offset).Substring(2), 16)
-            if ($offsets.ContainsKey($offset) -or $offset + [int64]$file.size -gt 16MB) { throw "Manifest flash range is unsafe: $relativePath" }
-            $offsets[$offset] = $true; $plan += [pscustomobject]@{ Offset = $offset; Size = [int64]$file.size; Path = $fullPath }
-        }
-    }
-    if ($plan.Count -lt 1) { throw 'Package manifest contains no flashable files.' }
-    $orderedPlan = @($plan | Sort-Object Offset)
-    for ($index = 1; $index -lt $orderedPlan.Count; ++$index) {
-        $previous = $orderedPlan[$index - 1]
-        if ($previous.Offset + $previous.Size -gt $orderedPlan[$index].Offset) {
-            throw 'Package manifest contains overlapping flash ranges.'
-        }
-    }
-    return $orderedPlan
-}
 function Invoke-CurrentFlash($Item, [string]$SelectedPort, [string]$GhExe, [string]$PythonExe, [string]$FinalSha) {
     $paths = New-RunPaths; Add-RunLog $paths.LogPath "finalSHA=$FinalSha index=$($Item.Index) artifact=$($Item.Artifact) run=$($Item.Run) port=$SelectedPort"
     $downloadOutput = (& $GhExe run download $Item.Run --repo $Repo --name $Item.Artifact --dir $paths.DownloadDir 2>&1 | Out-String); $downloadExit = $LASTEXITCODE; Add-RunLog $paths.LogPath $downloadOutput
     if ($downloadExit -ne 0) { throw "Artifact download failed with exit code $downloadExit. Log: $($paths.LogPath)" }
     $packageDir = Find-PackageDirectory $paths.DownloadDir; $plan = Test-PackageManifest $packageDir $Item $FinalSha
-    $flashArguments = @('-m', 'esptool', '--port', $SelectedPort, '--chip', 'esp32c6', '--baud', '921600', 'write_flash')
+    $flashArguments = @('-m', 'esptool', '--port', $SelectedPort, '--chip', 'esp32c6', '--baud', '460800', 'write_flash')
     foreach ($entry in $plan) { $flashArguments += ('0x{0:X}' -f $entry.Offset); $flashArguments += $entry.Path }
     $flashOutput = (& $PythonExe @flashArguments 2>&1 | Out-String); $flashExit = $LASTEXITCODE
     Add-RunLog $paths.LogPath $flashOutput
