@@ -9,11 +9,10 @@ GitHub Actions 是本仓库的构建验证权威。工作流构建源码；已�
 
 | 工作流 | 一方目标 | 框架版本 |
 | --- | ---: | --- |
-| `esp-idf-examples.yml` | 5 个应用 | ESP-IDF v5.5.5、v6.0.2 |
+| `esp-idf-examples.yml` | 5 个应用 | ESP-IDF v6.1.1 |
 | `arduino-examples.yml` | 6 个草图 | Arduino-ESP32 3.3.11 |
 
-两个工作流都以 ESP32-C6 为目标。ESP-IDF 矩阵覆盖最新稳定的 5.5 和 6.0
-版本线，Arduino 工作流使用本仓库记录的最新受支持稳定 core 基线。
+两个工作流都以 ESP32-C6 为目标。
 版本、目标、Arduino 开发板管理器 URL 和 FQBN 均从
 `config/toolchains.json` 读取。修改该文件会为两个框架选择完整矩阵。
 
@@ -55,7 +54,7 @@ Pull Request 和 push 会把完整、可识别重命名的差异交给同一个�
 
 ## ESP-IDF 6 兼容性
 
-应用明确以 `esp32c6` 为目标，并使用兼容两个矩阵版本的组件清单。源码不依赖
+应用明确以 `esp32c6` 为目标，并使用兼容指定版本的组件清单。源码不依赖
 旧版驱动依赖的偶然传递，并包含已由矩阵覆盖的 ESP-IDF 6 兼容性修改。
 
 CI 失败时，应诊断第一个真实的编译器或依赖错误，而不是最终汇总行。修复源码

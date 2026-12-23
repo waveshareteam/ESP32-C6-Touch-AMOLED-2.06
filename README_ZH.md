@@ -98,13 +98,12 @@ flash.bat --port PORT
 
 | 开发框架 | 版本 | 固件构建数 |
 | --- | --- | ---: |
-| ESP-IDF | `v5.5.5` | 5 |
-| ESP-IDF | `v6.0.2` | 5 |
+| ESP-IDF | `v6.1.1` | 5 |
 | Arduino-ESP32 | `3.3.11` | 6 |
 
 独立的 [ESP-IDF](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/esp-idf-examples.yml)
 与 [Arduino](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/arduino-examples.yml)
-工作流各自运行一个始终可见的发现任务，并按需运行最多 16 个固件构建任务。
+工作流各自运行一个始终可见的发现任务，并按需运行最多 11 个固件构建任务。
 纯文档变更会跳过固件矩阵，但仍保留轻量策略和路由检查。每次成功构建都会
 打包为可烧录制品。矩阵和手动触发方式见[持续集成](docs/ci_ZH.md)。
 

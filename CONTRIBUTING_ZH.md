@@ -18,7 +18,7 @@
 
 ## 框架兼容性
 
-ESP-IDF 修改必须与 CI 中的 v5.5 和 v6.0 矩阵兼容。Arduino 修改必须使用
+ESP-IDF 修改必须与 CI 中的 v6.1.1 矩阵兼容。Arduino 修改必须使用
 [Arduino 示例说明](examples/arduino/README_ZH.md)记录的 core 和 FQBN 编译。
 
 新增示例时，请更新对应 README，并确保发现规则会选择该示例，同时不会误选

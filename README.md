@@ -103,13 +103,12 @@ library examples are intentionally excluded from the product CI matrix.
 
 | Surface | Version | Firmware builds |
 | --- | --- | ---: |
-| ESP-IDF | `v5.5.5` | 5 |
-| ESP-IDF | `v6.0.2` | 5 |
+| ESP-IDF | `v6.1.1` | 5 |
 | Arduino-ESP32 | `3.3.11` | 6 |
 
 The separate [ESP-IDF](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/esp-idf-examples.yml)
 and [Arduino](https://github.com/waveshareteam/ESP32-C6-Touch-AMOLED-2.06/actions/workflows/arduino-examples.yml)
-workflows run two always-visible discovery jobs and up to 16 firmware build
+workflows run two always-visible discovery jobs and up to 11 firmware build
 jobs. Documentation-only changes skip the firmware matrices while retaining
 the lightweight policy and routing checks. Each successful build is packaged
 as a flashable artifact. See

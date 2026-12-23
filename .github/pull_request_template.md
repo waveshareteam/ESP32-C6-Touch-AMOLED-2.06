@@ -12,8 +12,7 @@
 
 ## Validation
 
-- [ ] Relevant ESP-IDF v5.5 CI jobs pass.
-- [ ] Relevant ESP-IDF v6.0 CI jobs pass.
+- [ ] Relevant ESP-IDF v6.1.1 CI jobs pass.
 - [ ] Relevant Arduino CI jobs pass, or Arduino is unaffected.
 - [ ] Firmware packaging passes for every built source target.
 - [ ] Hardware validation was performed, or the remaining hardware validation is listed below.

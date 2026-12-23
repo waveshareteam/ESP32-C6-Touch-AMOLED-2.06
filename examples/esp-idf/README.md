@@ -3,7 +3,7 @@
 [简体中文](README_ZH.md)
 
 These first-party applications target `esp32c6` and are built in CI with ESP-IDF
-v5.5.5 and v6.0.2.
+v6.1.1.
 
 | Directory | Main managed dependencies |
 | --- | --- |
@@ -42,7 +42,7 @@ both `CMakeLists.txt` and `main/`. Nested component test applications are theref
 not mistaken for product examples. The shared changed-file router selects one
 affected project when possible, skips Markdown-only and `firmware/` changes, and
 fails closed on incomplete diff data. A workflow, packaging, discovery, or routing
-change runs all five applications on both supported ESP-IDF versions.
+change runs all five applications on the configured ESP-IDF release.
 
 CI produces one flashable ZIP per project and framework version. See
 [the firmware guide](../../docs/firmware.md).

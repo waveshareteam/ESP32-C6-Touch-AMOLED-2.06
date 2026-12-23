@@ -9,12 +9,10 @@ build source; the committed factory image is not treated as a source-build targe
 
 | Workflow | First-party targets | Framework versions |
 | --- | ---: | --- |
-| `esp-idf-examples.yml` | 5 applications | ESP-IDF v5.5.5, v6.0.2 |
+| `esp-idf-examples.yml` | 5 applications | ESP-IDF v6.1.1 |
 | `arduino-examples.yml` | 6 sketches | Arduino-ESP32 3.3.11 |
 
-Both workflows target ESP32-C6. The ESP-IDF matrix provides compatibility coverage
-for the latest stable 5.5 and 6.0 release lines. The Arduino workflow uses the
-latest supported stable core baseline recorded in this repository.
+Both workflows target ESP32-C6.
 Versions, target, Arduino board-manager URL, and FQBN are read from
 `config/toolchains.json`. Changing that file selects the complete matrix for both
 frameworks.
@@ -69,7 +67,7 @@ means the corresponding source build succeeded.
 ## ESP-IDF 6 compatibility
 
 Applications explicitly target `esp32c6` and use component manifests compatible
-with both matrix versions. The source avoids relying on legacy driver dependency
+with the configured release. The source avoids relying on legacy driver dependency
 leakage and includes the ESP-IDF 6 compatibility changes already exercised by the
 matrix.
 

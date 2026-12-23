@@ -70,7 +70,7 @@ class DiscoveryTests(unittest.TestCase):
         arduino_examples = arduino_discovery.list_examples()
         self.assertEqual(len(idf_examples), 5)
         self.assertEqual(len(arduino_examples), 6)
-        self.assertEqual(len(idf_discovery.build_matrix(idf_examples)["include"]), 10)
+        self.assertEqual(len(idf_discovery.build_matrix(idf_examples)["include"]), 5)
         self.assertEqual(
             len(arduino_discovery.build_matrix(arduino_examples)["include"]),
             6,
@@ -418,7 +418,7 @@ class PackageTests(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            bundle = packager.package_esp_idf(project, build, "v5.5.5", temporary / "out")
+            bundle = packager.package_esp_idf(project, build, "v6.1.1", temporary / "out")
             with zipfile.ZipFile(bundle) as archive:
                 self.assertIn("flash.sh", archive.namelist())
                 self.assertIn("flash.bat", archive.namelist())
@@ -468,7 +468,7 @@ class PackageTests(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 packager.package_esp_idf(
-                    project, build, "v5.5.5", temporary / "out"
+                    project, build, "v6.1.1", temporary / "out"
                 )
 
     def test_arduino_bundle_rejects_ambiguous_merged_binary(self) -> None:
@@ -635,7 +635,7 @@ class RuntimeRegressionTests(unittest.TestCase):
         self.assertNotRegex(flasher, r"(?i)\b[0-9a-f]{40}\b")
         self.assertNotRegex(flasher, r"(?m)\bRun\s*=\s*['\"]?\d{8,}")
         self.assertNotRegex(flasher, r"(?i)[A-Z]:\\Users\\[^\\\r\n]+")
-        self.assertNotIn("idf5.5_py3.13_env", flasher)
+        self.assertNotRegex(flasher, r"idf[0-9.]+_py[0-9.]+_env")
         self.assertNotRegex(flasher, r"['\"]COM\d+['\"]")
         self.assertNotIn("flash.bat", flasher)
 

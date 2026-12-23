@@ -21,7 +21,7 @@ registry replacement has not been established.
 
 The AXP2101 application uses the managed XPowersLib component instead of carrying a
 second copy of the same reusable source. Component resolution and API compatibility
-are validated by both ESP-IDF CI versions.
+are validated by the ESP-IDF build.
 
 ## Intentionally local ESP-IDF code
 
@@ -46,8 +46,7 @@ scope.
 
 The published board BSP owns the shared `BSP_I2S_NUM` Kconfig symbol. The local
 extension therefore does not redefine that symbol. Its CMake dependency list selects
-the split GPIO, I2C, I2S, and LEDC driver components on ESP-IDF 5.5 and newer while
-retaining the legacy aggregate dependency for the older manifest-supported line.
+the split GPIO, I2C, I2S, and LEDC driver components for ESP-IDF v6.1.1.
 
 ## Arduino libraries
 
@@ -66,7 +65,7 @@ For a managed-component update:
 
 1. Confirm the latest stable registry version and its ESP-IDF requirements.
 2. Update the narrow manifest constraint.
-3. Run all applications affected by the component on ESP-IDF v5.5 and v6.0 CI.
+3. Run all applications affected by the component on ESP-IDF v6.1.1 CI.
 4. Inspect the first real CI error if dependency resolution or compilation fails.
 5. Perform board validation when the component controls hardware behavior.
 

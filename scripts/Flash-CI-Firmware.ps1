@@ -11,27 +11,22 @@ $ErrorActionPreference = 'Stop'
 $Repo = 'waveshareteam/ESP32-C6-Touch-AMOLED-2.06'
 $DefaultStartIndex = 1
 $Items = @(
-    [pscustomobject]@{ Index = 1; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-01-axp2101-v5.5.5'; Framework = 'esp-idf'; Version = 'v5.5.5' },
-    [pscustomobject]@{ Index = 2; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-01-axp2101-v6.0.2'; Framework = 'esp-idf'; Version = 'v6.0.2' },
-    [pscustomobject]@{ Index = 3; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-02-lvgl-demo-v9-v5.5.5'; Framework = 'esp-idf'; Version = 'v5.5.5' },
-    [pscustomobject]@{ Index = 4; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-02-lvgl-demo-v9-v6.0.2'; Framework = 'esp-idf'; Version = 'v6.0.2' },
-    [pscustomobject]@{ Index = 5; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-03-esp-brookesia-v5.5.5'; Framework = 'esp-idf'; Version = 'v5.5.5' },
-    [pscustomobject]@{ Index = 6; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-03-esp-brookesia-v6.0.2'; Framework = 'esp-idf'; Version = 'v6.0.2' },
-    [pscustomobject]@{ Index = 7; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-04-qmi8658-v5.5.5'; Framework = 'esp-idf'; Version = 'v5.5.5' },
-    [pscustomobject]@{ Index = 8; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-04-qmi8658-v6.0.2'; Framework = 'esp-idf'; Version = 'v6.0.2' },
-    [pscustomobject]@{ Index = 9; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-05-spec-analyzer-v5.5.5'; Framework = 'esp-idf'; Version = 'v5.5.5' },
-    [pscustomobject]@{ Index = 10; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-05-spec-analyzer-v6.0.2'; Framework = 'esp-idf'; Version = 'v6.0.2' },
-    [pscustomobject]@{ Index = 11; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-01-helloworld-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' },
-    [pscustomobject]@{ Index = 12; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-02-gfx-asciitable-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' },
-    [pscustomobject]@{ Index = 13; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-03-lvgl-pcf85063-simpletime-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' },
-    [pscustomobject]@{ Index = 14; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-04-lvgl-qmi8658-ui-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' },
-    [pscustomobject]@{ Index = 15; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-05-lvgl-axp2101-adc-data-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' },
-    [pscustomobject]@{ Index = 16; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-06-lvgl-arduino-v9-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' }
+    [pscustomobject]@{ Index = 1; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-01-axp2101-v6.1.1'; Framework = 'esp-idf'; Version = 'v6.1.1' },
+    [pscustomobject]@{ Index = 2; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-02-lvgl-demo-v9-v6.1.1'; Framework = 'esp-idf'; Version = 'v6.1.1' },
+    [pscustomobject]@{ Index = 3; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-03-esp-brookesia-v6.1.1'; Framework = 'esp-idf'; Version = 'v6.1.1' },
+    [pscustomobject]@{ Index = 4; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-04-qmi8658-v6.1.1'; Framework = 'esp-idf'; Version = 'v6.1.1' },
+    [pscustomobject]@{ Index = 5; Workflow = 'esp-idf-examples.yml'; Artifact = 'firmware-esp-idf-05-spec-analyzer-v6.1.1'; Framework = 'esp-idf'; Version = 'v6.1.1' },
+    [pscustomobject]@{ Index = 6; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-01-helloworld-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' },
+    [pscustomobject]@{ Index = 7; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-02-gfx-asciitable-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' },
+    [pscustomobject]@{ Index = 8; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-03-lvgl-pcf85063-simpletime-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' },
+    [pscustomobject]@{ Index = 9; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-04-lvgl-qmi8658-ui-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' },
+    [pscustomobject]@{ Index = 10; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-05-lvgl-axp2101-adc-data-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' },
+    [pscustomobject]@{ Index = 11; Workflow = 'arduino-examples.yml'; Artifact = 'firmware-arduino-06-lvgl-arduino-v9-3.3.11'; Framework = 'arduino-esp32'; Version = '3.3.11' }
 )
 $SourceProjects = @(
-    'examples/esp-idf/01_AXP2101', 'examples/esp-idf/01_AXP2101', 'examples/esp-idf/02_lvgl_demo_v9', 'examples/esp-idf/02_lvgl_demo_v9',
-    'examples/esp-idf/03_esp-brookesia', 'examples/esp-idf/03_esp-brookesia', 'examples/esp-idf/04_qmi8658', 'examples/esp-idf/04_qmi8658',
-    'examples/esp-idf/05_Spec_Analyzer', 'examples/esp-idf/05_Spec_Analyzer', 'examples/arduino/01_HelloWorld', 'examples/arduino/02_GFX_AsciiTable',
+    'examples/esp-idf/01_AXP2101', 'examples/esp-idf/02_lvgl_demo_v9',
+    'examples/esp-idf/03_esp-brookesia', 'examples/esp-idf/04_qmi8658',
+    'examples/esp-idf/05_Spec_Analyzer', 'examples/arduino/01_HelloWorld', 'examples/arduino/02_GFX_AsciiTable',
     'examples/arduino/03_LVGL_PCF85063_simpleTime', 'examples/arduino/04_LVGL_QMI8658_ui', 'examples/arduino/05_LVGL_AXP2101_ADC_Data', 'examples/arduino/06_LVGL_Arduino_v9'
 )
 for ($itemIndex = 0; $itemIndex -lt $Items.Count; ++$itemIndex) { $Items[$itemIndex] | Add-Member -NotePropertyName SourceProject -NotePropertyValue $SourceProjects[$itemIndex] }
@@ -80,7 +75,7 @@ if ($SelfTest) {
     $missing = Get-StateForFinalSha ([pscustomobject]@{ FinalSha = 'expected' }) 'expected' ''
     if ($missing.CurrentIndex -ne 1 -or @($missing.ConfirmedIndexes).Count -ne 0) { throw 'SelfTest did not reset incomplete state.' }
     if ((Test-RelativePackagePath 'C:\package' '..\escape.bin') -or (Test-RelativePackagePath 'C:\package' 'C:\escape.bin') -or -not (Test-RelativePackagePath 'C:\package' 'firmware\app.bin')) { throw 'SelfTest relative manifest path validation failed.' }
-    Write-Output 'SELF_TEST_OK startIndex=1 transitions=15 completed=16'
+    Write-Output "SELF_TEST_OK startIndex=1 transitions=$transitions completed=$($Items.Count)"
     return
 }
 if ($ListOnly) {

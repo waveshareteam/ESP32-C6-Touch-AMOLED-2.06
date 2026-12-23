@@ -19,7 +19,7 @@ Thank you for improving the ESP32-C6-Touch-AMOLED-2.06 examples.
 
 ## Framework compatibility
 
-ESP-IDF changes must remain compatible with the v5.5 and v6.0 CI matrix. Arduino
+ESP-IDF changes must remain compatible with the v6.1.1 CI matrix. Arduino
 changes must compile with the core and FQBN documented in
 `examples/arduino/README.md`.
 

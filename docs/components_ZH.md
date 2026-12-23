@@ -19,7 +19,7 @@
 | `chmorgan/esp-file-iterator` | `^1.0.0` | 音频资源文件迭代 |
 
 AXP2101 应用使用托管的 XPowersLib，而不是携带第二份相同的可复用源码。
-两个 ESP-IDF CI 版本共同验证组件解析和 API 兼容性。
+ESP-IDF 构建共同验证组件解析和 API 兼容性。
 
 ## 有意保留的本地 ESP-IDF 代码
 
@@ -39,8 +39,8 @@ BSP 与应用专用音频及文件迭代行为连接起来。把它移入共享�
 上游组件范围，因此继续保留在本项目中。
 
 已发布 BSP 拥有共享的 `BSP_I2S_NUM` Kconfig 符号，本地扩展不会重复定义。
-其 CMake 依赖在 ESP-IDF 5.5 及更高版本选择拆分后的 GPIO、I2C、I2S 和
-LEDC 驱动组件，同时为清单仍支持的旧版本保留聚合驱动依赖。
+其 CMake 依赖在 ESP-IDF v6.1.1 中选择拆分后的 GPIO、I2C、I2S 和
+LEDC 驱动组件。
 
 ## Arduino 库
 
@@ -58,7 +58,7 @@ Arduino 示例针对 `examples/arduino/libraries` 编译。仓库提供经过开
 
 1. 确认最新稳定 registry 版本及其 ESP-IDF 要求。
 2. 更新范围明确的清单约束。
-3. 在 ESP-IDF v5.5 和 v6.0 CI 上运行受影响的全部应用。
+3. 在 ESP-IDF v6.1.1 CI 上运行受影响的全部应用。
 4. 依赖解析或编译失败时检查第一个真实 CI 错误。
 5. 控制硬件行为的组件还必须执行开发板验证。
 

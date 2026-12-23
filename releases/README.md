@@ -26,7 +26,7 @@ The workflows invoke the script after a successful build:
 python releases/package_firmware.py esp-idf \
   --project examples/esp-idf/01_AXP2101 \
   --build-dir examples/esp-idf/01_AXP2101/build \
-  --framework-version v5.5.5 \
+  --framework-version v6.1.1 \
   --output-dir release-artifacts
 ```
 
