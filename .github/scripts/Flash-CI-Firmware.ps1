@@ -198,7 +198,7 @@ function Resolve-CurrentBranch([string]$GitExe) {
 function Assert-ReadyPullRequest([string]$GhExe, [string]$Branch, [string]$FinalSha) {
     $raw = (& $GhExe pr list --repo $Repo --head $Branch --state open --limit 2 --json number,state,isDraft,headRefName,headRefOid 2>&1 | Out-String)
     if ($LASTEXITCODE -ne 0) { throw 'Unable to query the open pull request for the current branch.' }
-    $pullRequests = @($raw | ConvertFrom-Json)
+    $pullRequests = @((ConvertFrom-Json -InputObject $raw))
     if ($pullRequests.Count -ne 1) { throw 'Refusing to continue: the current branch must have exactly one open pull request.' }
     $pullRequest = $pullRequests[0]
     if ([string]$pullRequest.state -ine 'OPEN' -or [bool]$pullRequest.isDraft -or [string]$pullRequest.headRefName -ne $Branch) { throw 'Refusing to continue: the pull request must be open, ready for review, and belong to the current branch.' }
@@ -210,7 +210,7 @@ function Resolve-ArtifactRuns([string]$GhExe, [string]$FinalSha) {
     $workflow = $Items[0].Workflow
     $raw = (& $GhExe run list --repo $Repo --workflow $workflow --event workflow_dispatch --commit $FinalSha --status success --limit 20 --json databaseId,headSha,createdAt 2>&1 | Out-String)
     if ($LASTEXITCODE -ne 0) { throw "Unable to list successful $workflow runs: $raw" }
-    $runs = @($raw | ConvertFrom-Json)
+    $runs = @((ConvertFrom-Json -InputObject $raw))
     foreach ($run in ($runs | Sort-Object createdAt -Descending)) {
         if ($run.headSha -ne $FinalSha) { continue }
         $runId = [string]$run.databaseId

@@ -317,13 +317,13 @@ def pair_findings(
         english_name = repo_relative(root, english)
         chinese_name = repo_relative(root, chinese)
         mapping[english_name] = chinese_name
-        if not chinese.is_file():
+        if not english.is_file() or not chinese.is_file():
             findings.append(
                 Finding(
                     "BILINGUAL_PAIR_MISSING",
                     english_name,
                     1,
-                    f"missing Simplified Chinese companion: {chinese_name}",
+                    f"both {english_name} and {chinese_name} are required",
                 )
             )
             continue

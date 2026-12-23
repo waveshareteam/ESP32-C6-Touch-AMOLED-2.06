@@ -116,6 +116,25 @@ class MarkdownPolicyTests(unittest.TestCase):
 
 
 class RuntimeRegressionTests(unittest.TestCase):
+    def test_flasher_queue_matches_shared_build(self) -> None:
+        discover = AUDIT_CONFIG.parents[1] / "ci/discover_examples.py"
+        expected = []
+        for surface, key in (("esp-idf", "idf"), ("arduino", "core")):
+            matrix = json.loads(subprocess.check_output(
+                [sys.executable, str(discover), "--surface", surface, "--selector", "all"],
+                cwd=REPO_ROOT, text=True,
+            ))
+            self.assertTrue(matrix["include"])
+            for item in matrix["include"]:
+                expected.append(f"firmware-{surface}-{item['name']}-{item[key]}")
+        queue = subprocess.check_output(
+            ["pwsh", "-NoProfile", "-File", ".github/scripts/Flash-CI-Firmware.ps1", "-ListOnly"],
+            cwd=REPO_ROOT, text=True,
+        )
+        artifacts = [line.split("artifact=", 1)[1] for line in queue.splitlines() if "artifact=" in line]
+        self.assertEqual(artifacts, expected)
+
+
     def test_spec_analyzer_pins_c6_to_i2s0_at_configure_and_compile_time(self) -> None:
         defaults = (REPO_ROOT / "examples/esp-idf/05_Spec_Analyzer/sdkconfig.defaults").read_text(encoding="utf-8")
         source = (REPO_ROOT / "examples/esp-idf/05_Spec_Analyzer/components/bsp_extra/src/bsp_board_extra.c").read_text(encoding="utf-8")
