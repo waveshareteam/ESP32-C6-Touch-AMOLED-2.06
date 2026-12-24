@@ -1,5 +1,9 @@
 ## IDF Component Manager Manifest File
 dependencies:
+  waveshare/waveshare_boards:
+    version: "0.3.9"
+  espressif/esp_lvgl_port:
+    version: "2.9.3"
   lvgl/lvgl:
     version: "9.5.0"
     public: true

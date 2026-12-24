@@ -1,0 +1,34 @@
+name: Board checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: waveshareteam/esp32-repo-template
+          ref: v1
+          path: .ci-template
+      - uses: actions/checkout@v4
+        with:
+          repository: waveshareteam/waveshare_boards
+          ref: ea1460dd27fbe620810666b599d283141ce2b08b # v0.3.9
+          path: .board-pack
+      - name: Compare Arduino settings with the ESP-IDF board definition
+        run: |
+          python3 -m pip install PyYAML==6.0.3
+          python3 .github/scripts/check_board_mapping.py .board-pack
+      - name: Check board assumptions and bilingual documentation
+        run: python3 -m unittest discover -s .github/scripts
+      - name: Check the hardware validation queue without a board
+        run: pwsh -NoProfile -File .github/scripts/Flash-CI-Firmware.ps1 -SelfTest

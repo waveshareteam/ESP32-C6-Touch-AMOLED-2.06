@@ -6,10 +6,9 @@
 #include "freertos/task.h"
 #include "esp_system.h"
 #include "esp_log.h"
-#include "bsp/esp-bsp.h"
-#include "bsp/display.h"
+#include "c6_display.h"
 #include "esp_dsp.h"
-#include "bsp_board_extra.h"
+#include "analyzer_audio.h"
 
 #define TAG "audio_fft"
 
@@ -46,7 +45,7 @@ void audio_fft_task(void *pvParameters)
     dsps_wind_hann_f32(wind, N_SAMPLES);
     ESP_LOGI(TAG, "FFT and window initialized");
 
-    if (bsp_extra_codec_init() != ESP_OK)
+    if (analyzer_audio_init() != ESP_OK)
     {
         ESP_LOGE(TAG, "Audio codec init failed");
         vTaskDelete(NULL);
@@ -57,7 +56,7 @@ void audio_fft_task(void *pvParameters)
 
     while (1)
     {
-        ret = bsp_extra_i2s_read(raw_data, N_SAMPLES * CHANNELS * sizeof(int16_t), &bytes_read, portMAX_DELAY);
+        ret = analyzer_audio_read(raw_data, N_SAMPLES * CHANNELS * sizeof(int16_t), &bytes_read, portMAX_DELAY);
         if (ret != ESP_OK || bytes_read != N_SAMPLES * CHANNELS * sizeof(int16_t))
         {
             ESP_LOGW(TAG, "I2S read error: %d, bytes: %d", ret, bytes_read);
@@ -184,7 +183,7 @@ void lv_example_canvas_fft(void)
     LV_DRAW_BUF_DEFINE_STATIC(draw_buf, CANVAS_WIDTH, CANVAS_HEIGHT, LV_COLOR_FORMAT_RGB565);
     LV_DRAW_BUF_INIT_STATIC(draw_buf);
 
-    lv_obj_t *canvas = lv_canvas_create(lv_scr_act());
+    lv_obj_t *canvas = lv_canvas_create(lv_screen_active());
     lv_obj_set_size(canvas, CANVAS_WIDTH, CANVAS_HEIGHT);
     lv_obj_align(canvas, LV_ALIGN_CENTER, 0, 0);
     lv_canvas_set_draw_buf(canvas, &draw_buf);
@@ -197,15 +196,10 @@ void app_main(void)
 {
     ESP_LOGI(TAG, "Starting Audio Spectrum Analyzer (%dx%d)", CANVAS_WIDTH, CANVAS_HEIGHT);
 
-    lv_display_t *disp = bsp_display_start();
-    if (disp)
-    {
-        bsp_display_backlight_on();
-    }
-
-    bsp_display_lock(pdMS_TO_TICKS(200));
+    ESP_ERROR_CHECK(c6_display_start(NULL));
+    ESP_ERROR_CHECK(lvgl_port_lock(pdMS_TO_TICKS(200)) ? ESP_OK : ESP_ERR_TIMEOUT);
     lv_example_canvas_fft();
-    bsp_display_unlock();
+    lvgl_port_unlock();
 
     xTaskCreate(audio_fft_task, "audio_fft", 6 * 1024, NULL, 5, NULL);
 }

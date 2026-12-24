@@ -1,46 +1,16 @@
 # ESP-IDF 示例
 
-[English](README.md)
+[English](README.md) | [简体中文](README_ZH.md)
 
-这些一方应用以 `esp32c6` 为目标，并在 CI 中使用 ESP-IDF v5.5.5 和
-v6.0.2 构建。
-
-| 目录 | 主要托管依赖 |
-| --- | --- |
-| `01_AXP2101` | `cube32esp/xpowerslib ^0.3.3` |
-| `02_lvgl_demo_v9` | Waveshare 开发板 BSP `^2.0.0`、LVGL `9.5.0` |
-| `03_esp-brookesia` | Waveshare 开发板 BSP `^2.0.0`、LVGL `9.5.0` |
-| `04_qmi8658` | Waveshare 开发板 BSP `^2.0.0`、QMI8658 `^2.0.0`、LVGL `9.5.0` |
-| `05_Spec_Analyzer` | ESP-DSP `^1.8.2`、LVGL `9.5.0`、项目音频扩展 |
-
-## 构建一个项目
-
-安装受支持的 ESP-IDF 版本后运行：
+激活 ESP-IDF v6.1.1，保留与五个工程同级的 [common](common/) 目录，在所选示例目录打开终端。首次构建需要联网下载托管组件。
 
 ```sh
-cd examples/esp-idf/02_lvgl_demo_v9
-idf.py set-target esp32c6
-idf.py build
+python -m pip install esp-bmgr-assist==0.8.4
+idf.py bmgr -b esp32_c6_touch_amoled_2_06
+idf.py set-target esp32c6 build
+idf.py flash monitor
 ```
 
-Component Manager 会把 registry 依赖下载到 `managed_components/`。该生成目录
-和 `build/` 目录都不提交。
+选板命令在 `components/gen_bmgr_codes/` 下生成本地配置。首次设置后，日常编译使用 `idf.py build` 即可。删除生成文件或更换板卡包后，请重新选板。
 
-## 项目本地组件
-
-`03_esp-brookesia/components` 是集成开发板的 Brookesia 快照，包含本地 UI
-和兼容性修改。它保留在应用中，因为使用无关 registry 版本替换会改变应用表面。
-
-`05_Spec_Analyzer/components/bsp_extra` 是本开发板的应用专用音频集成，不是
-已发布 Waveshare 开发板 BSP 的重复副本。
-
-## CI 选择
-
-发现脚本仅选择本目录中同时包含 `CMakeLists.txt` 和 `main/` 的直接子项目，
-所以嵌套组件测试应用不会被误当成产品示例。共享变更路由器会尽量只选择一个
-受影响项目，跳过纯 Markdown 和 `firmware/` 变更，并在差异数据不完整时按
-失败关闭。工作流、打包、发现或路由变更会在两个受支持 ESP-IDF 版本上运行
-全部 5 个应用。
-
-CI 为每个项目和框架版本生成一个可烧录 ZIP，详见
-[固件指南](../../docs/firmware_ZH.md)。
+四个图形示例使用 LVGL 9.5.0。[电源监测示例](01_AXP2101/README_ZH.md)只启动 I²C 外设，不依赖 LVGL。显示、运动和音频的实现见[组件说明](../../docs/components_ZH.md)。

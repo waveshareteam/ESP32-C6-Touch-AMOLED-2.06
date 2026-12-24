@@ -52,7 +52,7 @@ protected:
      *
      * @note If the `enable_default_screen` flag in `systems::base::App::Config` is set, when app starts, the core will create
      *       a default screen which will be automatically loaded and cleaned up. Then the app should create all UI
-     *       resources on it using `lv_scr_act()` in this function. Otherwise, the app needs to create a new screen and
+     *       resources on it using `lv_screen_active()` in this function. Otherwise, the app needs to create a new screen and
      *       load it manually in this function
      * @note If the `enable_recycle_resource` flag in `systems::base::App::Config` is set, when app closes, the core will
      *       automatically cleanup all recorded resources, including screens (`lv_obj_create(NULL)`),

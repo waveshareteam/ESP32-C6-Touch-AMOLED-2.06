@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: CC0-1.0
  */
 
-#include "bsp/esp-bsp.h"
+#include "c6_display.h"
 #include "esp_brookesia.hpp"
 #include "boost/thread.hpp"
 #ifdef ESP_UTILS_LOG_TAG
@@ -33,11 +33,8 @@ extern "C" void app_main(void)
 {
     ESP_UTILS_LOGI("Display ESP-Brookesia phone demo");
 
-    bsp_display_cfg_t cfg = {
-        .lvgl_port_cfg = LVGL_PORT_INIT_CONFIG(),
-    };
-    ESP_UTILS_CHECK_NULL_EXIT(bsp_display_start_with_config(&cfg), "Start display failed");
-    ESP_UTILS_CHECK_ERROR_EXIT(bsp_display_backlight_on(), "Turn on display backlight failed");
+    const lvgl_port_cfg_t cfg = LVGL_PORT_INIT_CONFIG();
+    ESP_ERROR_CHECK(c6_display_start(&cfg));
 
     /* Configure GUI lock */
     LvLock::registerCallbacks([](int timeout_ms) {
@@ -46,11 +43,11 @@ extern "C" void app_main(void)
         } else if (timeout_ms == 0) {
             timeout_ms = 1;
         }
-        ESP_UTILS_CHECK_FALSE_RETURN(bsp_display_lock(timeout_ms), false, "Lock failed");
+        ESP_UTILS_CHECK_FALSE_RETURN(lvgl_port_lock(timeout_ms), false, "Lock failed");
 
         return true;
     }, []() {
-        bsp_display_unlock();
+        lvgl_port_unlock();
 
         return true;
     });
@@ -60,7 +57,7 @@ extern "C" void app_main(void)
     ESP_UTILS_CHECK_NULL_EXIT(phone, "Create phone failed");
 
     /* Try using a stylesheet that corresponds to the resolution */
-    if ((BSP_LCD_H_RES == 410) && (BSP_LCD_V_RES == 502)) {
+    if (lv_display_get_horizontal_resolution(nullptr) == 410 && lv_display_get_vertical_resolution(nullptr) == 502) {
         Stylesheet *stylesheet = new (std::nothrow) Stylesheet(STYLESHEET_410_502_DARK);
         ESP_UTILS_CHECK_NULL_EXIT(stylesheet, "Create stylesheet failed");
 

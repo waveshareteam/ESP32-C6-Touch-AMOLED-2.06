@@ -1,18 +1,31 @@
-# Editors and operating systems
-.DS_Store
-Thumbs.db
-.idea/
-.vscode/
-__pycache__/
-*.py[cod]
-
-# ESP-IDF and Arduino build output
-**/build/
+**/.vscode
+**/.idea
+**/build
+**/managed_components
+**/components/gen_bmgr_codes/
+**/dependencies.lock
 **/sdkconfig
 **/sdkconfig.old
-**/managed_components/
+**/__pycache__/
+release-artifacts/
+release-downloads/
+release-dist/
+
+# Local AI coding agent state
+.claude/
+.cursor/
+.codex/
+.gemini/
+.windsurf/
+.continue/
+.roo/
+.cline/
+.aider*
+
+# Editor, OS and local tool output
+.DS_Store
+Thumbs.db
+*.py[cod]
 *.elf
 *.map
-
-# CI-created release bundles
-/release-artifacts/
+/.ci-template/

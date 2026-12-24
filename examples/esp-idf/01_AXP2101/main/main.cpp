@@ -2,48 +2,31 @@
 #include <cstring>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#include "freertos/queue.h"
+#include "c6_bus.h"
+#include "esp_board_periph.h"
 #include "esp_log.h"
 #include "esp_err.h"
-#include "driver/gpio.h"
+#include "esp_check.h"
 #include "driver/i2c_master.h"
 #include "sdkconfig.h"
 
 #define TAG "main"
 
-// PMU interrupt and I2C config
-#define PMU_INPUT_PIN (gpio_num_t) CONFIG_PMU_INTERRUPT_PIN
-#define PMU_INPUT_PIN_SEL (1ULL << PMU_INPUT_PIN)
-
-#define I2C_MASTER_NUM (i2c_port_num_t) CONFIG_I2C_MASTER_PORT_NUM
 #define I2C_MASTER_FREQ_HZ CONFIG_I2C_MASTER_FREQUENCY
-#define I2C_MASTER_SDA_IO (gpio_num_t) CONFIG_PMU_I2C_SDA
-#define I2C_MASTER_SCL_IO (gpio_num_t) CONFIG_PMU_I2C_SCL
 #define I2C_MASTER_TIMEOUT_MS 1000
 
-static i2c_master_bus_handle_t i2c_bus_handle = NULL;
 static i2c_master_dev_handle_t pmu_dev_handle = NULL;
-static QueueHandle_t gpio_evt_queue = NULL;
 
-// Function declarations
 extern esp_err_t pmu_init();
 extern void pmu_isr_handler();
 
-// ISR for GPIO
-static void IRAM_ATTR pmu_irq_handler(void *arg) {
-    uint32_t gpio_num = (uint32_t)arg;
-    xQueueSendFromISR(gpio_evt_queue, &gpio_num, NULL);
-}
-
-// I2C init with new API
-esp_err_t i2c_init() {
-    i2c_master_bus_config_t bus_config = {};
-    bus_config.i2c_port = I2C_MASTER_NUM;
-    bus_config.sda_io_num = I2C_MASTER_SDA_IO;
-    bus_config.scl_io_num = I2C_MASTER_SCL_IO;
-    bus_config.clk_source = I2C_CLK_SRC_DEFAULT;
-
-    i2c_new_master_bus(&bus_config, &i2c_bus_handle);
+static esp_err_t i2c_init()
+{
+    // This serial-only demo must not reset or start the LCD or touch controller.
+    ESP_RETURN_ON_ERROR(c6_configure_i2c(), TAG, "Configure PMU bus");
+    ESP_RETURN_ON_ERROR(esp_board_periph_init("i2c_master"), TAG, "Start PMU bus");
+    i2c_master_bus_handle_t bus = nullptr;
+    ESP_RETURN_ON_ERROR(c6_get_i2c(&bus), TAG, "Get PMU bus");
 
     i2c_device_config_t dev_config = {
         .dev_addr_length = I2C_ADDR_BIT_LEN_7,
@@ -55,9 +38,7 @@ esp_err_t i2c_init() {
         }
     };
 
-    i2c_master_bus_add_device(i2c_bus_handle, &dev_config, &pmu_dev_handle);
-
-    return ESP_OK;
+    return i2c_master_bus_add_device(bus, &dev_config, &pmu_dev_handle);
 }
 
 // PMU read function using new API
@@ -96,9 +77,6 @@ static void pmu_hander_task(void *args) {
 }
 
 extern "C" void app_main(void) {
-    // gpio_evt_queue = xQueueCreate(5, sizeof(uint32_t));
-    // irq_init();
-
     ESP_ERROR_CHECK(i2c_init());
     ESP_LOGI(TAG, "I2C initialized successfully");
 
