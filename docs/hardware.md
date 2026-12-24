@@ -24,7 +24,7 @@ Both frameworks drive a 410 × 502 CO5300 over SPI2 in quad mode with a 22-colum
 
 ESP-IDF drives GPIO 10 low for 20 ms and high for 120 ms before probing CST820B at `0x15` and then FT6146 at `0x38`. These are the 7-bit equivalents of `0x2A` and `0x70` in the board definition. The touch bus runs at 400 kHz. Reset and interrupt are active low, with no axis swap or mirroring.
 
-The Arduino touch sketches use FT3x68 at `0x38` and leave GPIO 10 undriven by the touch driver. They do not probe `0x15`. On boards with a CST820B, use the ESP-IDF display examples for touch input. The Arduino power dashboard waits for the FT controller during startup.
+Arduino sketches 03–06 use the same reset timing and address order. The [touch helper](../examples/arduino/libraries/board_config/board_touch.h) polls CST820B and reads FT6146 after a falling edge on GPIO 15. The serial monitor shows the detected controller. If initialization fails five times, the sketch continues without touch input.
 
 ## Shared I²C and motion sensor
 

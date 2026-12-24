@@ -6,4 +6,4 @@
 
 请将 [lv_conf.h](libraries/lv_conf.h) 与 `lvgl` 目录放在同一级。[板级配置](libraries/board_config/pin_config.h)定义显示和触摸引脚。使用 Arduino CLI 时，从仓库根目录传入 `--libraries examples/arduino/libraries`，并使用 [product.json](../../.github/product.json) 中的 FQBN。
 
-草图使用原生 Arduino-ESP32。板级头文件按[微雪板卡定义](https://github.com/waveshareteam/waveshare_boards/tree/v0.3.9/boards/esp32_c6_touch_amoled_2_06)映射引脚、屏幕尺寸、列偏移和 FT 地址。Arduino_GFX 和 Arduino_DriveBus 负责初始化，无需运行 ESP Board Manager 命令。触摸驱动差异见[硬件说明](../../docs/hardware_ZH.md)。
+草图使用原生 Arduino-ESP32。板级头文件按[微雪板卡定义](https://github.com/waveshareteam/waveshare_boards/tree/v0.3.9/boards/esp32_c6_touch_amoled_2_06)映射引脚、屏幕尺寸、列偏移和两种触控芯片的地址。Arduino_GFX 和 Arduino_DriveBus 负责初始化，无需运行 ESP Board Manager 命令。草图 03–06 自动识别 [CST820B 和 FT6146](../../docs/hardware_ZH.md)。以 115200 波特率打开串口监视器即可查看识别结果。

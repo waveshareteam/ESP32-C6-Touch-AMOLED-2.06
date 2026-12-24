@@ -12,4 +12,4 @@
 
 ## Arduino
 
-[原生板级头文件](../examples/arduino/libraries/board_config/pin_config.h)映射共享引脚、屏幕尺寸、列偏移和 FT 地址，初始化由[随附驱动](../examples/arduino/libraries/)完成。各框架的时钟和触摸支持差异见[硬件连接](hardware_ZH.md)。
+[原生板级头文件](../examples/arduino/libraries/board_config/pin_config.h)映射共享引脚、屏幕尺寸、列偏移和两种触控芯片的地址，初始化由[随附驱动](../examples/arduino/libraries/)完成。各框架的时钟和触摸支持差异见[硬件连接](hardware_ZH.md)。

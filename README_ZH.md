@@ -29,7 +29,7 @@
 | 无线连接 | 2.4 GHz Wi-Fi 6、Bluetooth 5、Zigbee 3.0 和 Thread |
 | 存储 | 16 MB Flash，无 PSRAM |
 | 显示 | 2.06 英寸 410 × 502 QSPI AMOLED，CO5300 控制器 |
-| 触摸 | I²C 电容触摸，各框架的驱动支持见[硬件说明](docs/hardware_ZH.md) |
+| 触摸 | 通过 I²C 自动识别 [CST820B 或 FT6146](docs/hardware_ZH.md) |
 | 电源管理 | AXP2101，支持电池充电 |
 | 运动传感器 | QMI8658 六轴 IMU |
 | 实时时钟 | PCF85063 |

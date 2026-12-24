@@ -12,4 +12,4 @@ The board profile covers the display, touch and their buses. The [motion example
 
 ## Arduino
 
-The [native board header](../examples/arduino/libraries/board_config/pin_config.h) maps the shared pins, display size, column offset and FT address. The [bundled drivers](../examples/arduino/libraries/) handle initialization. See [hardware connections](hardware.md) for framework-specific clocks and touch support.
+The [native board header](../examples/arduino/libraries/board_config/pin_config.h) maps the shared pins, display size, column offset and both touch addresses. The [bundled drivers](../examples/arduino/libraries/) handle initialization. See [hardware connections](hardware.md) for framework-specific clocks and touch support.

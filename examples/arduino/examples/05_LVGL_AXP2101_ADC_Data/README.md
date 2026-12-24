@@ -27,4 +27,4 @@ Power readings refresh once a second. The battery percentage appears when a batt
 
 ## Troubleshooting
 
-The sketch retries FT3168 initialization until it succeeds and stops if it cannot find the AXP2101. Check the serial monitor at 115200 baud.
+The dashboard continues without touch after five failed attempts. If startup stalls, check the 115200-baud serial log for an AXP2101 detection error.

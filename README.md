@@ -29,7 +29,7 @@ This watch-style board combines a touch display, a motion sensor, a real-time cl
 | Wireless | 2.4 GHz Wi-Fi 6, Bluetooth 5, Zigbee 3.0, and Thread |
 | Memory | 16 MB Flash, no PSRAM |
 | Display | 2.06-inch 410 × 502 QSPI AMOLED using CO5300 |
-| Touch | I²C capacitive touch. See [controller support](docs/hardware.md) for each framework. |
+| Touch | Automatic detection of [CST820B or FT6146](docs/hardware.md) over I²C |
 | Power management | AXP2101 with battery charging support |
 | Motion sensor | QMI8658 six-axis IMU |
 | Real-time clock | PCF85063 |
