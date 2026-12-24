@@ -159,6 +159,30 @@ class RuntimeRegressionTests(unittest.TestCase):
         self.assertIn(".din = GPIO_NUM_21", source)
         self.assertIn(".dout = GPIO_NUM_23", source)
 
+    def test_touch_probe_and_reports(self) -> None:
+        fixtures = REPO_ROOT / ".github/scripts/touch"
+        board = REPO_ROOT / "examples/arduino/libraries/board_config"
+        with tempfile.TemporaryDirectory() as temp:
+            binary = Path(temp) / "test_touch"
+            subprocess.run([
+                "g++", "-std=c++17", "-Wall", "-Wextra", "-Werror",
+                "-I", str(fixtures), "-I", str(board), str(fixtures / "test_touch.cpp"),
+                "-o", str(binary),
+            ], check=True)
+            subprocess.run([str(binary)], check=True, timeout=10)
+
+    def test_touch_sketches_use_the_shared_controller(self) -> None:
+        root = REPO_ROOT / "examples/arduino"
+        for number in ("03", "04", "05", "06"):
+            with self.subTest(number=number):
+                sketch = next((root / "examples").glob(f"{number}_*/*.ino")).read_text(encoding="utf-8")
+                self.assertIn('#include "board_touch.h"', sketch)
+                self.assertIn("touch.begin()", sketch)
+                self.assertIn("touch.readPoint(x, y)", sketch)
+                self.assertIn("Touch unavailable", sketch)
+                self.assertNotIn("FT3168->begin()", sketch)
+                self.assertRegex(sketch, r"if \(touch_ready\)\s*\{\s*lv_indev_t \*indev = lv_indev_create\(\)")
+
     def test_arduino_runtime_examples_use_small_safe_partial_rendering(self) -> None:
         examples = [
             "03_LVGL_PCF85063_simpleTime/03_LVGL_PCF85063_simpleTime.ino",
@@ -175,9 +199,6 @@ class RuntimeRegressionTests(unittest.TestCase):
                 self.assertNotIn("sizeof(lv_color_t)", sketch)
                 self.assertIn("LV_DISPLAY_RENDER_MODE_PARTIAL", sketch)
                 self.assertIn("if (!lvgl_ready)", sketch)
-                self.assertIn("attempt <= 5", sketch)
-                self.assertIn("delay(500)", sketch)
-                self.assertIn("IIC_Interrupt_Flag", sketch)
                 self.assertIn("area->x1 = 0", sketch)
                 self.assertNotIn("screenWidth * screenHeight", sketch)
                 self.assertNotIn("while (FT3168->begin()", sketch)

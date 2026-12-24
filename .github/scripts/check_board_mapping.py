@@ -62,9 +62,16 @@ def check(pack):
     libraries = ROOT / "examples/arduino/libraries"
     header = (libraries / "board_config/pin_config.h").read_text(encoding="utf-8")
     values = {key: int(raw, 0) for key, raw in re.findall(r"^#define (\w+) (0x[0-9a-fA-F]+|\d+)$", header, re.M)}
-    driver = (libraries / "Arduino_DriveBus/src/touch_chip/Arduino_FT3x68.h").read_text(encoding="utf-8")
-    expected["TP_FT_I2C_ADDR"] = int(re.search(r"#define FT3168_DEVICE_ADDRESS\s+(0x[0-9a-fA-F]+)", driver)[1], 0)
-    require(expected["TP_FT_I2C_ADDR"] << 1 in i2c["i2c_addr"], "FT address missing from the board")
+    drivers = libraries / "Arduino_DriveBus/src/touch_chip"
+    for key, filename, macro in (
+        ("TP_CST_I2C_ADDR", "Arduino_CST816x.h", "CST816D_DEVICE_ADDRESS"),
+        ("TP_FT_I2C_ADDR", "Arduino_FT3x68.h", "FT3168_DEVICE_ADDRESS"),
+    ):
+        driver = (drivers / filename).read_text(encoding="utf-8")
+        expected[key] = int(re.search(rf"#define {macro}\s+(0x[0-9a-fA-F]+)", driver)[1], 0)
+    # The pack stores shifted addresses in probe order, Wire takes 7-bit addresses.
+    addresses = [expected[key] << 1 for key in ("TP_CST_I2C_ADDR", "TP_FT_I2C_ADDR")]
+    require(addresses == i2c["i2c_addr"], "Touch address or probe order differs from the board")
     for key, value in expected.items():
         require(values.get(key) == value, f"{key} differs from {name} or its active driver. Review hardware revisions before changing it.")
     print(f"Checked {len(expected)} Arduino settings against {name} in waveshare_boards {version}")

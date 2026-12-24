@@ -15,9 +15,10 @@
 #define LCD_HEIGHT 502
 #define LCD_COLUMN_OFFSET 22
 
-// Keep the FT3x68 software reset path. The wired reset pin is informational.
+// Both panel revisions share the same active-low reset and interrupt pins.
 #define IIC_SDA 8
 #define IIC_SCL 7
 #define TP_INT 15
 #define TP_RESET 10
+#define TP_CST_I2C_ADDR 0x15
 #define TP_FT_I2C_ADDR 0x38
